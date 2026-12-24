@@ -3,421 +3,1434 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>吴杰琪 WU JIEQI · AI × 文旅 / 3D 交互全栈创变者作品集 | WAKEATHON 2027</title>
+  <title>吴杰琪 WU JIEQI · AI 全栈与 3D 交互作品集</title>
+  <meta name="description" content="吴杰琪（WU JIEQI）个人作品集：Three.js / WebGL2 / WebGPU 实时 3D 交互、Blender 数字孪生、多 Agent 工程与双抖音号内容矩阵。" />
   <style>
     :root {
-      --bg: #070C16;
-      --bg-2: #0D1628;
-      --card: rgba(15, 23, 42, 0.78);
-      --card-solid: #0F172A;
-      --line: rgba(148, 163, 184, 0.18);
-      --line-teal: rgba(45, 212, 191, 0.35);
-      --line-gold: rgba(251, 191, 36, 0.42);
-      --ink: #F8FAFC;
-      --ink-2: #CBD5E1;
-      --muted: #94A3B8;
-      --teal: #2DD4BF;
-      --teal-deep: #0F766E;
-      --gold: #FBBF24;
-      --gold-deep: #B45309;
-      --sans: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
-      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --bg: #09090B;
+      --bg-2: #0F0F12;
+      --surface: #121216;
+      --surface-2: #18181E;
+      --surface-glass: rgba(18, 18, 22, 0.76);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-gold: rgba(245, 196, 81, 0.34);
+      --border-mint: rgba(52, 211, 153, 0.32);
+      --ink: #FAFAFA;
+      --ink-2: #D4D4D8;
+      --muted: #8B8B96;
+      --gold: #F5C451;
+      --gold-soft: #FDE68A;
+      --gold-bg: rgba(245, 196, 81, 0.10);
+      --mint: #34D399;
+      --mint-bg: rgba(52, 211, 153, 0.10);
+      --blue: #60A5FA;
+      --sans: "PingFang SC", "Microsoft YaHei", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+      --r-xl: 20px;
+      --r-lg: 16px;
+      --r-md: 12px;
+      --r-sm: 8px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
     body {
       background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.65;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
     a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; background: none; border: none; color: inherit; }
 
-    /* Interactive Hero Canvas */
-    #bgCanvas {
+    /* Top Scroll Reading Progress Hairline */
+    .scroll-bar {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 90;
+      background: linear-gradient(90deg, var(--gold), var(--mint));
+      pointer-events: none;
+    }
+
+    /* Subtle Ambient Editorial Glow & Fine Architectural Dot Matrix */
+    .ambient-top {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1180px;
+      height: 540px;
+      background:
+        radial-gradient(ellipse 52% 62% at 24% 48%, rgba(245, 196, 81, 0.11), transparent 72%),
+        radial-gradient(ellipse 48% 58% at 76% 42%, rgba(52, 211, 153, 0.085), transparent 72%);
+      filter: blur(28px);
       z-index: 0;
       pointer-events: none;
-      opacity: 0.72;
+    }
+    .dot-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 85% 58% at 50% 0%, #000 22%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 58% at 50% 0%, #000 22%, transparent 92%);
     }
 
-    /* Sticky Glass Nav */
-    .nav {
-      position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 12, 22, 0.78);
-      border-bottom: 1px solid var(--line);
+    /* ================= FLOATING GLASS NAVBAR ================= */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      padding: 0 20px;
+      pointer-events: none;
     }
-    .nav-in {
-      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    .nav {
+      pointer-events: auto;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 15, 19, 0.78);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
     .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 900; letter-spacing: 0.06em; font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
-    .brand-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), var(--teal));
-      box-shadow: 0 0 12px rgba(45,212,191,0.7);
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #FAFAFA, #A1A1AA);
+      color: #09090B;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.04em;
     }
-    .brand span { font-family: var(--mono); font-size: 11px; color: var(--teal); font-weight: 700; }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13px; color: var(--ink-2); font-weight: 600; }
-    .nav-links a:hover { color: var(--gold); }
+    .brand small {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      transition: color 0.16s, background 0.16s;
+    }
+    .nav-links a:hover {
+      color: #FFF;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-gh {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+      transition: all 0.16s;
+    }
+    .nav-gh:hover { color: #FFF; border-color: var(--border-strong); background: rgba(255, 255, 255, 0.05); }
     .nav-cta {
-      padding: 6px 14px; border-radius: 999px;
-      background: linear-gradient(90deg, #D97706, #0F766E);
-      color: #FFF !important; font-size: 12px; font-weight: 800;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: #FAFAFA;
+      color: #09090B;
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: transform 0.16s, background 0.16s;
+      white-space: nowrap;
     }
+    .nav-cta:hover { transform: translateY(-1px); background: var(--gold-soft); }
 
+    /* ================= MAIN CONTAINER ================= */
     .wrap {
-      position: relative; z-index: 2;
-      max-width: 1180px; margin: 0 auto; padding: 0 20px 80px;
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px 92px;
     }
 
-    /* Hero */
+    /* ================= ASYMMETRIC EDITORIAL HERO ================= */
     .hero {
-      padding: 64px 0 42px;
-      display: flex; flex-direction: column; gap: 24px;
+      padding: 58px 0 34px;
+      display: grid;
+      grid-template-columns: 1.14fr 0.86fr;
+      gap: 34px;
+      align-items: center;
     }
-    .hero-pill {
-      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
-      padding: 6px 16px; border-radius: 999px;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid var(--line-gold);
-      color: #FDE68A; font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em;
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
     }
     .hero h1 {
-      font-size: clamp(32px, 5vw, 54px);
-      font-weight: 900; line-height: 1.12; letter-spacing: -0.01em;
+      font-size: clamp(34px, 4.4vw, 52px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
     }
-    .hero h1 .grad {
-      background: linear-gradient(95deg, #FDE68A 0%, #F59E0B 38%, #2DD4BF 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+    .hero h1 .accent {
+      background: linear-gradient(95deg, #FFF7D6 0%, var(--gold) 52%, var(--mint) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    .hero-sub {
-      max-width: 880px; font-size: 15.5px; color: var(--ink-2);
+    .hero-bio {
+      font-size: 14.8px;
+      line-height: 1.78;
+      color: var(--muted);
+      max-width: 600px;
     }
-    .hero-sub b { color: #FFF; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-bio b { color: var(--ink); font-weight: 700; }
+
+    .hero-cred-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .cred-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .cred-tag.gold {
+      color: var(--gold-soft);
+      border-color: var(--border-gold);
+      background: var(--gold-bg);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 20px; border-radius: 10px;
-      font-size: 13.5px; font-weight: 800; cursor: pointer; border: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover { transform: translateY(-1.5px); }
+    .btn-primary {
+      background: #FAFAFA;
+      color: #09090B;
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.12);
+    }
+    .btn-primary:hover { background: var(--gold-soft); }
     .btn-gold {
-      background: linear-gradient(135deg, #F59E0B, #B45309);
-      color: #FFF; box-shadow: 0 8px 24px rgba(245,158,11,0.28);
+      background: linear-gradient(135deg, #F5C451, #D97706);
+      color: #09090B;
+      font-weight: 800;
+      box-shadow: 0 8px 26px rgba(245, 196, 81, 0.22);
     }
-    .btn-teal {
-      background: linear-gradient(135deg, #14B8A6, #0F766E);
-      color: #FFF; box-shadow: 0 8px 24px rgba(20,184,166,0.25);
+    .btn-subtle {
+      background: var(--surface-2);
+      color: var(--ink);
+      border-color: var(--border-strong);
     }
-    .btn-glass {
-      background: rgba(255,255,255,0.06); color: #F8FAFC;
-      border: 1px solid var(--line);
-    }
+    .btn-subtle:hover { background: #202028; border-color: rgba(255, 255, 255, 0.28); }
+    .btn-sm { padding: 8px 14px; font-size: 12.5px; border-radius: 9px; }
 
-    /* KPI Strip */
-    .kpis {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-      margin-top: 8px;
+    /* Hero Right: Interactive Live Showcase Stage */
+    .hero-stage {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-xl);
+      padding: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
     }
-    .kpi {
-      background: var(--card); backdrop-filter: blur(12px);
-      border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px;
     }
-    .kpi.gold { border-color: var(--line-gold); }
-    .kpi.teal { border-color: var(--line-teal); }
-    .kpi .v {
-      font-family: var(--mono); font-size: 26px; font-weight: 900; line-height: 1.1;
-      color: var(--teal);
+    .stage-dots { display: flex; gap: 5px; }
+    .stage-dots i {
+      display: block; width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
     }
-    .kpi.gold .v { color: var(--gold); }
-    .kpi .l { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; }
+    .stage-dots i:first-child { background: rgba(245, 196, 81, 0.7); }
+    .stage-dots i:nth-child(2) { background: rgba(52, 211, 153, 0.7); }
+    .stage-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .stage-screen {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 10;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #050507;
+    }
+    .stage-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .stage-screen:hover img { transform: scale(1.03); }
+    .stage-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 36px 14px 13px;
+      background: linear-gradient(180deg, transparent 0%, rgba(9, 9, 11, 0.88) 42%, #09090B 96%);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .stage-overlay > div { min-width: 0; }
+    .stage-ov-title { font-size: 15px; font-weight: 800; color: #FFF; line-height: 1.25; }
+    .stage-ov-meta {
+      font-family: var(--mono); font-size: 11px; color: var(--gold-soft); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .stage-play {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(250, 250, 250, 0.94);
+      color: #09090B;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .stage-tab {
+      padding: 8px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .stage-tab:hover { background: rgba(255, 255, 255, 0.06); }
+    .stage-tab.active {
+      background: var(--surface-2);
+      border-color: var(--border-gold);
+      box-shadow: inset 0 1px 0 rgba(245, 196, 81, 0.18);
+    }
+    .stage-tab b { display: block; font-size: 12.2px; color: var(--ink); line-height: 1.25; }
+    .stage-tab span { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .stage-tab.active span { color: var(--gold); }
 
-    /* Section Header */
-    .sec { margin-top: 64px; }
+    /* ================= ARCHITECTURAL STAT RIBBON ================= */
+    .stat-ribbon {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .stat-cell {
+      padding: 20px 22px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: background 0.18s;
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-cell:hover { background: rgba(255, 255, 255, 0.02); }
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .stat-num.gold { color: var(--gold); }
+    .stat-num.mint { color: var(--mint); }
+    .stat-label { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+    .stat-sub { font-size: 11.8px; color: var(--muted); line-height: 1.45; }
+
+    /* ================= SECTION HEADERS ================= */
+    .sec { margin-top: 84px; }
     .sec-head {
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
-      margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
     }
     .sec-kicker {
-      font-family: var(--mono); font-size: 11.5px; font-weight: 800;
-      color: var(--teal); letter-spacing: 0.14em; text-transform: uppercase;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
     }
-    .sec-title { font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin-top: 3px; }
-    .sec-note { font-size: 13px; color: var(--muted); }
+    .sec-kicker.mint { color: var(--mint); }
+    .sec-title {
+      font-size: clamp(23px, 2.8vw, 31px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-top: 5px;
+      line-height: 1.2;
+    }
+    .sec-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 440px;
+      text-align: right;
+    }
 
-    /* Flagship Cards */
-    .flag-list { display: flex; flex-direction: column; gap: 22px; }
+    /* ================= SPOTLIGHT HOVER SURFACE ================= */
+    .spot-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .spot-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.055), transparent 65%);
+    }
+    .spot-card:hover { border-color: var(--border-strong); }
+    .spot-card:hover::after { opacity: 1; }
+
+    /* ================= 01 FLAGSHIP SHOWCASE ================= */
+    .flag-stack { display: flex; flex-direction: column; gap: 26px; }
     .flag {
-      display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 22px;
-      background: var(--card); backdrop-filter: blur(14px);
-      border: 1px solid var(--line); border-radius: 18px; padding: 20px;
-      transition: border-color 0.2s;
+      display: grid;
+      grid-template-columns: 1.06fr 1fr;
+      gap: 28px;
+      padding: 24px;
+      align-items: stretch;
     }
-    .flag:hover { border-color: var(--line-teal); }
-    .flag.vg { border-color: var(--line-gold); }
+    .flag.vg {
+      border-color: var(--border-gold);
+      background: linear-gradient(155deg, rgba(245, 196, 81, 0.05), var(--surface) 46%);
+    }
+    .flag.vg:hover { border-color: rgba(245, 196, 81, 0.52); }
 
-    .f-media { display: flex; flex-direction: column; gap: 10px; }
-    .f-main {
-      display: block; border-radius: 12px; overflow: hidden;
-      aspect-ratio: 16/9; border: 1px solid rgba(255,255,255,0.12); background: #050810;
+    .f-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .f-main img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s; }
-    .f-main:hover img { transform: scale(1.03); }
-    .f-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .f-hero-img {
+      position: relative;
+      aspect-ratio: 16 / 9.4;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #050507;
+      cursor: zoom-in;
+    }
+    .f-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .f-hero-img:hover img { transform: scale(1.025); }
+    .zoom-hint {
+      position: absolute;
+      top: 10px; right: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.74);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-2);
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    .f-hero-img:hover .zoom-hint { opacity: 1; }
+    .f-hero-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 30px 12px 9px;
+      background: linear-gradient(180deg, transparent 0%, rgba(9, 9, 11, 0.93) 44%, #09090B 100%);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .f-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
     .f-thumb {
-      position: relative; border-radius: 10px; overflow: hidden;
-      aspect-ratio: 16/9; border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      aspect-ratio: 16 / 9.5;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #050507;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.18s;
     }
+    .f-thumb:hover { opacity: 1; border-color: var(--border-strong); }
+    .f-thumb.active { opacity: 1; border-color: var(--gold); }
     .f-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .f-thumb.lift img { filter: brightness(1.24) contrast(1.08); }
     .f-thumb span {
-      position: absolute; bottom: 0; left: 0; right: 0; padding: 12px 8px 5px;
-      background: linear-gradient(transparent, rgba(0,0,0,0.85));
-      font-size: 11px; font-weight: 700; text-align: center; color: #F8FAFC;
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 10px 6px 4px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.86));
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #F4F4F5;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .f-body { display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
-    .f-tag-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-    .chip {
-      font-family: var(--mono); font-size: 11px; font-weight: 800;
-      padding: 3px 9px; border-radius: 6px;
-      background: rgba(45,212,191,0.13); color: var(--teal); border: 1px solid var(--line-teal);
+    .f-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
-    .chip.g { background: rgba(251,191,36,0.13); color: #FDE68A; border-color: var(--line-gold); }
-    .chip.n { background: rgba(255,255,255,0.06); color: var(--ink-2); border-color: var(--line); }
+    .f-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .f-idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-2);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .badge.mint { color: var(--mint); border-color: var(--border-mint); background: var(--mint-bg); }
+    .badge.gold { color: var(--gold-soft); border-color: var(--border-gold); background: var(--gold-bg); }
 
-    .f-title { font-size: 24px; font-weight: 900; line-height: 1.2; }
-    .f-title small { font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 8px; }
-    .f-desc { font-size: 14px; color: var(--ink-2); }
+    .f-title {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      margin-top: 6px;
+    }
+    .f-subtitle { font-size: 13.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+
+    /* Compact 3-Metric Spec Bar inside Flagship */
+    .f-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .f-spec {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .f-spec .sv {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .f-spec .sv.gold { color: var(--gold); }
+    .f-spec .sv.mint { color: var(--mint); }
+    .f-spec .sk { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .f-desc { font-size: 13.8px; color: var(--ink-2); line-height: 1.7; }
     .f-desc b { color: #FFF; }
-    .f-ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13.3px; color: var(--ink-2); }
-    .f-ul li { padding-left: 16px; position: relative; }
-    .f-ul li::before { content: "▸"; position: absolute; left: 0; color: var(--teal); font-weight: 900; }
-    .flag.vg .f-ul li::before { color: var(--gold); }
-    .f-ul b { color: #FFF; }
-
-    /* Van Gogh Interactive 5-Act Switcher */
-    .vg-box {
-      background: rgba(251,191,36,0.06); border: 1px solid var(--line-gold);
-      border-radius: 12px; padding: 12px;
+    .f-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--muted);
     }
-    .vg-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+    .f-points li { padding-left: 15px; position: relative; line-height: 1.62; }
+    .f-points li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 8px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+    .flag.vg .f-points li::before { background: var(--gold); }
+    .f-points b { color: var(--ink); font-weight: 700; }
+    .f-points code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--gold-soft);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Van Gogh Interactive 5-Act & QR Bar */
+    .vg-switcher {
+      background: var(--bg-2);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 11px;
+    }
+    .vg-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 9px;
+    }
     .vg-tab {
-      background: rgba(15,23,42,0.8); color: var(--ink-2); border: 1px solid var(--line);
-      border-radius: 8px; padding: 6px 4px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-      transition: all 0.15s;
+      padding: 6px 4px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.16s;
     }
-    .vg-tab.active, .vg-tab:hover {
-      background: linear-gradient(135deg, #D97706, #92400E); color: #FFF; border-color: var(--gold);
+    .vg-tab:hover { color: #FFF; }
+    .vg-tab.active {
+      background: var(--gold);
+      color: #09090B;
+      border-color: var(--gold);
+      font-weight: 800;
     }
-    .vg-detail { font-size: 13px; color: #FEF3C7; min-height: 44px; }
+    .vg-detail { font-size: 12.6px; color: var(--ink-2); line-height: 1.58; min-height: 40px; }
+    .vg-detail b { color: var(--gold-soft); }
 
-    .f-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
-    .btn-sm { padding: 8px 14px; font-size: 12.5px; border-radius: 8px; }
+    .qr-bar {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: rgba(245, 196, 81, 0.06);
+      border: 1px solid rgba(245, 196, 81, 0.24);
+    }
+    .qr-bar img {
+      width: 56px;
+      height: 56px;
+      border-radius: 6px;
+      background: #FFF;
+      padding: 2.5px;
+      image-rendering: pixelated;
+      cursor: zoom-in;
+      transition: transform 0.16s;
+    }
+    .qr-bar img:hover { transform: scale(1.06); }
+    .qr-bar-txt { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+    .qr-bar-txt b { color: var(--gold-soft); }
+    .qr-bar-txt code { font-family: var(--mono); font-size: 10.8px; color: var(--muted); }
 
-    /* Grid Cards for Ecosystem */
+    .f-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ================= 02 CREATOR ANALYTICS MATRIX ================= */
+    .dy-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .dy-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .dy-mini .n {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .dy-mini .n.gold { color: var(--gold); }
+    .dy-mini .n.mint { color: var(--mint); }
+    .dy-mini .k { font-size: 11.8px; color: var(--muted); }
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .p-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-      padding: 16px; display: flex; flex-direction: column; gap: 10px;
-      transition: transform 0.18s, border-color 0.18s;
-    }
-    .p-card:hover { transform: translateY(-3px); border-color: var(--line-teal); }
-    .p-img {
-      display: block; border-radius: 10px; overflow: hidden; aspect-ratio: 16/9;
-      border: 1px solid rgba(255,255,255,0.1); background: #050810;
-    }
-    .p-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .p-card h3 { font-size: 16.5px; font-weight: 900; }
-    .p-card p { font-size: 13px; color: var(--ink-2); }
-    .p-card .meta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; }
-    .p-card .meta a { color: var(--teal); font-weight: 800; }
 
-    .iron-media { display: flex; gap: 12px; align-items: stretch; }
-    .iron-media .p-img { flex: 1; }
-    .qr-card {
-      width: 118px; flex-shrink: 0; border-radius: 10px;
-      background: rgba(251,191,36,0.12); border: 1px solid var(--line-gold);
-      padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    .acct-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .acct-card.wu {
+      border-color: var(--border-gold);
+      background: linear-gradient(155deg, rgba(245, 196, 81, 0.065), var(--surface) 48%);
+    }
+    .acct-card.cd {
+      border-color: var(--border-mint);
+      background: linear-gradient(155deg, rgba(52, 211, 153, 0.06), var(--surface) 48%);
+    }
+    .acct-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .acct-id-row { display: flex; align-items: center; gap: 10px; }
+    .acct-ava {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 900;
+      font-size: 14px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+    }
+    .acct-card.cd .acct-ava {
+      background: var(--mint-bg);
+      color: var(--mint);
+      border-color: var(--border-mint);
+    }
+    .acct-name { font-size: 18px; font-weight: 900; line-height: 1.2; }
+    .acct-role { font-size: 12.4px; color: var(--muted); margin-top: 2px; }
+    .copy-id {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .copy-id:hover { color: #FFF; border-color: var(--gold); }
+
+    .acct-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .as-box {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 8px;
       text-align: center;
     }
-    .qr-card img { width: 92px; height: 92px; border-radius: 6px; background: #FFF; padding: 3px; }
-    .qr-card span { font-size: 11px; font-weight: 800; color: #FDE68A; line-height: 1.25; }
+    .as-box .v {
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .acct-card.wu .as-box.hi .v { color: var(--gold); }
+    .acct-card.cd .as-box.hi .v { color: var(--mint); }
+    .as-box .l { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
-    /* Honors & Blueprint */
-    .honors-panel {
-      background: linear-gradient(135deg, rgba(180,83,9,0.14), rgba(15,118,110,0.14));
-      border: 1px solid var(--line-gold); border-radius: 16px; padding: 22px;
-      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px;
+    .hit-list { display: flex; flex-direction: column; gap: 9px; }
+    .hit-item { display: flex; flex-direction: column; gap: 5px; }
+    .hit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12.8px;
+      color: var(--ink-2);
     }
-    .h-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
-    .h-list li {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 8px 12px; border-radius: 8px; background: rgba(7,12,22,0.55); border: 1px solid var(--line);
+    .hit-row .val {
+      font-family: var(--mono);
+      font-size: 11.8px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      white-space: nowrap;
+    }
+    .acct-card.cd .hit-row .val { color: var(--mint); }
+    .hit-track {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    .hit-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), #F59E0B);
+    }
+    .acct-card.cd .hit-fill { background: linear-gradient(90deg, var(--mint), #0EA5E9); }
+
+    .acct-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .acct-foot a { font-family: var(--mono); font-weight: 800; color: var(--gold-soft); }
+    .acct-card.cd .acct-foot a { color: var(--mint); }
+    .acct-foot a:hover { text-decoration: underline; }
+    .acct-foot span { color: var(--muted); font-size: 12px; }
+
+    /* ================= 03 ECOSYSTEM BENTO GALLERY ================= */
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .f-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .f-pill:hover { color: var(--ink); }
+    .f-pill.active {
+      background: #FAFAFA;
+      color: #09090B;
     }
 
-    .bp-panel {
-      background: linear-gradient(135deg, #0C1A2E, #0B2732);
-      border: 1px solid var(--line-teal); border-radius: 18px; padding: 26px;
+    .eco-card {
+      padding: 16px;
+      border-radius: var(--r-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
     }
-    .bp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
-    .bp-item {
-      background: rgba(255,255,255,0.04); border: 1px solid var(--line);
-      border-radius: 12px; padding: 16px;
+    .eco-card:hover { transform: translateY(-2.5px); }
+    .eco-card.hidden { display: none; }
+    .eco-img {
+      display: block;
+      aspect-ratio: 16 / 9.5;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #05070E;
     }
-    .bp-item h4 { color: var(--gold); font-size: 15px; margin-bottom: 6px; }
-    .bp-item p { font-size: 13.2px; color: var(--ink-2); }
+    .eco-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .eco-card:hover .eco-img img { transform: scale(1.03); }
+    .eco-img.contain img { object-fit: contain; }
+    .eco-card:hover .eco-img.contain img { transform: none; }
 
-    /* Modal for Starry Night Interactive Demo */
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 90; background: rgba(3,7,18,0.86);
-      backdrop-filter: blur(8px); display: none; place-items: center; padding: 20px;
+    .iron-row { display: flex; gap: 11px; align-items: stretch; }
+    .iron-row .eco-img { flex: 1; }
+    .mini-qr {
+      width: 104px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--bg-2);
+      border: 1px solid var(--border-gold);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
     }
-    .modal-bg.open { display: grid; }
-    .modal {
-      width: min(760px, 100%); background: #0B1220; border: 1px solid var(--line-gold);
-      border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    .mini-qr img {
+      width: 80px;
+      height: 80px;
+      border-radius: 6px;
+      background: #FFF;
+      padding: 2.5px;
+      cursor: zoom-in;
     }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; }
-    #starryDemo {
-      width: 100%; height: 340px; border-radius: 12px;
-      border: 1px solid var(--line-gold); cursor: crosshair; display: block;
-      background: radial-gradient(circle at 30% 30%, #1d3a7a, #0a1229 70%);
-    }
+    .mini-qr span { font-size: 10.5px; font-weight: 700; color: var(--gold-soft); line-height: 1.25; }
 
+    .eco-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .eco-card h3 { font-size: 16px; font-weight: 800; line-height: 1.3; }
+    .eco-card p { font-size: 13px; color: var(--muted); line-height: 1.64; }
+    .eco-card p b { color: var(--ink-2); }
+    .eco-card code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gold-soft);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .eco-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .eco-foot a { color: var(--ink); font-weight: 700; transition: color 0.16s; }
+    .eco-foot a:hover { color: var(--gold); }
+
+    /* ================= 04 CREDENTIALS & STACK ================= */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 18px;
+    }
+    .cred-panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-title small { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 600; }
+    .honor-list {
+      list-style: none;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .honor-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 10px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      font-size: 13.2px;
+      color: var(--ink-2);
+    }
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sk-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      font-size: 12.8px;
+      color: var(--ink-2);
+    }
+    .sk-k {
+      flex-shrink: 0;
+      width: 44px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 0;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .sk-k.gold { color: var(--gold-soft); border-color: var(--border-gold); background: var(--gold-bg); }
+    .sk-k.mint { color: var(--mint); border-color: var(--border-mint); background: var(--mint-bg); }
+
+    /* ================= FOOTER & TOAST & LIGHTBOX ================= */
     footer {
-      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-      font-size: 13px; color: var(--muted);
+      margin-top: 84px;
+      padding: 28px 0 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .foot-id { display: flex; flex-direction: column; gap: 4px; }
+    .foot-id b { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; }
+    .foot-id span { font-size: 12.5px; color: var(--muted); }
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .c-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .c-pill:hover { color: #FFF; border-color: var(--border-strong); background: var(--surface-2); }
+
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #FAFAFA;
+      color: #09090B;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(5, 5, 7, 0.90);
+      backdrop-filter: blur(12px);
+      display: none;
+      place-items: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: grid; }
+    .lb-box {
+      max-width: min(1040px, 94vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lb-box img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: #050507;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+    }
+    .lb-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .lb-close {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    @media (max-width: 900px) {
-      .kpis, .flag, .grid-2, .grid-3, .honors-panel, .bp-grid { grid-template-columns: 1fr; }
-      .nav-links a:not(.nav-cta) { display: none; }
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 38px; gap: 26px; }
+      .stat-ribbon { grid-template-columns: repeat(2, 1fr); }
+      .stat-cell:nth-child(2) { border-right: none; }
+      .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .flag, .grid-2, .grid-3, .cred-grid { grid-template-columns: 1fr; }
+      .dy-kpi-strip { grid-template-columns: repeat(3, 1fr); }
+      .sec-desc { text-align: left; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .nav-wrap { padding: 0 12px; top: 10px; }
+      .wrap { padding: 0 15px 72px; }
+      .nav-gh { display: none; }
+      .hero-cta-row { display: grid; grid-template-columns: 1fr; gap: 9px; }
+      .hero-cta-row .btn { width: 100%; justify-content: center; }
+      .stat-ribbon { grid-template-columns: 1fr 1fr; }
+      .stat-cell { padding: 14px 13px; }
+      .stat-num { font-size: 21px; }
+      .stat-cell:nth-child(odd) { border-right: 1px solid var(--border); }
+      .stat-cell:nth-child(even) { border-right: none; }
+      .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .stat-cell:nth-child(3), .stat-cell:nth-child(4) { border-bottom: none; }
+      .f-specs, .dy-kpi-strip, .acct-stats { grid-template-columns: repeat(2, 1fr); }
+      .f-specs .f-spec:last-child, .dy-kpi-strip .dy-mini:last-child { grid-column: 1 / -1; }
+      .vg-tabs { grid-template-columns: repeat(3, 1fr); }
+      .iron-row { flex-direction: column; }
+      .mini-qr { width: 100%; flex-direction: row; justify-content: flex-start; text-align: left; }
+      .stage-tabs { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+      .stage-tab { padding: 7px 6px; }
+      .stage-tab b { font-size: 11.2px; }
+      .stage-tab span { font-size: 9.8px; }
+      .flag { padding: 16px; }
     }
   </style>
 </head>
 <body>
-  <canvas id="bgCanvas"></canvas>
+  <div class="scroll-bar" id="scrollBar"></div>
+  <div class="ambient-top"></div>
+  <div class="dot-bg"></div>
 
-  <nav class="nav">
-    <div class="nav-in">
-      <div class="brand"><span class="brand-dot"></span>吴杰琪 <span>WU JIEQI · WAKEATHON 2027</span></div>
+  <!-- FLOATING GLASS NAV -->
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">WJ</span>
+        <span>吴杰琪</span>
+        <small>WU JIEQI</small>
+      </a>
       <div class="nav-links">
-        <a href="#flagship">三大旗舰</a>
-        <a href="#tourism">AI × 文旅实证</a>
-        <a href="#honors">荣誉与工程</a>
-        <a href="#proposal">重庆提案</a>
-        <a class="nav-cta" href="https://candy-985.github.io/xixing-mizong-v830/" target="_blank">▶ 秒开试玩 3D 大作</a>
+        <a href="#flagship">旗舰作品</a>
+        <a href="#creator">双号矩阵</a>
+        <a href="#ecosystem">作品生态</a>
+        <a href="#credentials">背景与技术栈</a>
       </div>
-    </div>
-  </nav>
+      <div class="nav-actions">
+        <a class="nav-gh" href="https://github.com/Candy-985" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="nav-cta" href="https://candy-985.github.io/xixing-mizong-v830/" target="_blank" rel="noopener">▶ 直玩 3D 大作</a>
+      </div>
+    </nav>
+  </div>
 
   <main class="wrap">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-pill">✦ 雾客松 WAKEATHON 2027 · AI × 文旅 个人在线互动展示页</div>
-      <h1>把东方神话、世界名画与城市非遗<br/>做成 <span class="grad">3 秒即入的 3D 活世界</span></h1>
-      <p class="hero-sub">
-        我是<b>吴杰琪</b>，东莞理工学院<b>杨振宁创新班</b>自动化大二（<b>GPA 3.96 · 学业与综测双第一 1/37</b>），<b>新世纪奖学金 &amp; 校级一等奖学金双兼得</b>，“华数杯”全国数学建模<b>国家级一等奖</b>。深度构建多 Agent 协同工程流并开源 <b>33 项 Blender→Three.js 游戏建模 Skills</b>，连续落地 10+ 款零依赖可玩 3D/H5/AI 交互作品，并实战运营<b>「雾渐起. / Cd」双抖音账号矩阵（累计 2,196 粉丝 · 11.3 万+ 获赞 · 640 万+ 播放）</b>。
-      </p>
-      <div class="hero-btns">
-        <a class="btn btn-gold" href="https://candy-985.github.io/xixing-mizong-v830/" target="_blank">▶ 立即直玩《西行·迷踪》3D</a>
-        <a class="btn btn-teal" href="./games/vangogh-solo/" target="_blank">▶ 立即直玩《拯救梵高》原游戏</a>
-        <a class="btn btn-glass" href="https://le3334515-tech.github.io/starhop-expedition/" target="_blank">▶ 体验《星跃远征》50 关</a>
-        <a class="btn btn-glass" href="./吴杰琪_雾客松WAKEATHON2027_个人简历与作品集_终极版.pdf" target="_blank">📄 查看 3 页简历作品集 PDF</a>
-        <a class="btn btn-glass" href="https://github.com/Candy-985" target="_blank">GitHub 开源主页 ↗</a>
+      <div class="hero-left">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>AI 全栈工程师 · 实时 3D 图形创作者 · 独立内容作者</span>
+        </div>
+        <h1>以代码构建<br/><span class="accent">3 秒可玩的 3D 交互世界</span></h1>
+        <p class="hero-bio">
+          我是<b>吴杰琪</b>，东莞理工学院<b>杨振宁创新班</b>自动化本科在读。打通「<b>Blender 建模 → Three.js / WebGL2 / WebGPU 实时渲染 → Multi-Agent 自动化 QA</b>」全链路，独立交付 <b>10+ 款零依赖离线可玩 3D / H5 作品</b>，开源 <b>33 项游戏建模生产 Skills</b>，并运营<b>「雾渐起. / Cd」双抖音账号矩阵</b>。
+        </p>
+        <div class="hero-cred-row">
+          <span class="cred-tag gold">GPA 3.96 · 1/37</span>
+          <span class="cred-tag gold">新世纪 &amp; 一等奖学金</span>
+          <span class="cred-tag">华数杯数模国一</span>
+          <span class="cred-tag">双抖音 11.3万+ 赞</span>
+        </div>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="https://candy-985.github.io/xixing-mizong-v830/" target="_blank" rel="noopener">▶ 直玩《西行·迷踪》3D</a>
+          <a class="btn btn-gold" href="./games/vangogh-solo/" target="_blank" rel="noopener">▶ 直玩《拯救梵高》原游戏</a>
+          <a class="btn btn-subtle" href="https://le3334515-tech.github.io/starhop-expedition/" target="_blank" rel="noopener">《星跃远征》50 关 ↗</a>
+        </div>
       </div>
 
-      <div class="kpis">
-        <div class="kpi gold">
-          <div class="v">3.96 · 1/37</div>
-          <div class="l">杨振宁创新班学业与综测双第一<br/>新世纪 &amp; 校级一等奖学金兼得</div>
+      <!-- Interactive Hero Preview Stage -->
+      <div class="hero-stage">
+        <div class="stage-bar">
+          <div class="stage-dots"><i></i><i></i><i></i></div>
+          <span class="stage-label" id="stageLabel">LIVE PREVIEW · WEBGL2 185 FPS</span>
         </div>
-        <div class="kpi teal">
-          <div class="v">185 FPS</div>
-          <div class="l">WebGL2 单页 3D 引擎实测帧率<br/>零外部依赖 · gl.getError() === 0</div>
-        </div>
-        <div class="kpi teal">
-          <div class="v">10+ / 33</div>
-          <div class="l">独立落地 3D/AI/文旅交互作品<br/>开源 33 项游戏建模生产 Skills</div>
-        </div>
-        <div class="kpi gold">
-          <div class="v">11.3 万+ 赞</div>
-          <div class="l">双抖音号 2,196 粉丝 · 640 万+ 播放<br/>雾渐起. 10.3 万赞 · Cd 9,883 赞</div>
+        <a class="stage-screen" id="stageLink" href="https://candy-985.github.io/xixing-mizong-v830/" target="_blank" rel="noopener">
+          <img id="stageImg" src="./assets/wukong_cover.jpg" alt="旗舰作品实机预览" />
+          <div class="stage-overlay">
+            <div>
+              <div class="stage-ov-title" id="stageTitle">《西行·迷踪》V8.4.0</div>
+              <div class="stage-ov-meta" id="stageMeta">108K 面精雕骨骼 · 8 大 3D 玄法 · 零外链直玩</div>
+            </div>
+            <span class="stage-play">立即开玩 ↗</span>
+          </div>
+        </a>
+        <div class="stage-tabs" id="stageTabs">
+          <button class="stage-tab active" data-stage="0" type="button">
+            <b>西行·迷踪</b>
+            <span>185 FPS · 3D 追逃</span>
+          </button>
+          <button class="stage-tab" data-stage="1" type="button">
+            <b>拯救梵高</b>
+            <span>Three.js · 双版上线</span>
+          </button>
+          <button class="stage-tab" data-stage="2" type="button">
+            <b>星跃远征</b>
+            <span>50 关 · 10 Boss</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- FLAGSHIP TRILOGY -->
+    <!-- ARCHITECTURAL STAT RIBBON -->
+    <div class="stat-ribbon">
+      <div class="stat-cell">
+        <div class="stat-num gold">3.96</div>
+        <div class="stat-label">杨班专业 &amp; 综测双第一</div>
+        <div class="stat-sub">专业 1/37 · 新世纪 &amp; 校级一等奖学金双兼得</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num mint">185 FPS</div>
+        <div class="stat-label">WebGL2 单页 3D 实测帧率</div>
+        <div class="stat-sub">零外链纯离线运行 · gl.getError() === 0</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num gold">11.3 万+</div>
+        <div class="stat-label">双抖音号累计获赞</div>
+        <div class="stat-sub">2,196 粉丝 · 640 万+ 播放 · 73 支公开作品</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">10+ / 33</div>
+        <div class="stat-label">落地作品与开源 Skills</div>
+        <div class="stat-sub">10+ 互动作品 · 开源 33 项建模 Skills</div>
+      </div>
+    </div>
+
+    <!-- 01 FLAGSHIP WORKS -->
     <section class="sec" id="flagship">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">01 · THE FLAGSHIP TRILOGY</div>
-          <h2 class="sec-title">近期三大王牌旗舰作品</h2>
+          <div class="sec-kicker">01 · FEATURED WORKS</div>
+          <h2 class="sec-title">三大核心旗舰作品</h2>
         </div>
-        <div class="sec-note">所有在线链接均已实测 200 OK · 浏览器直开即玩</div>
+        <p class="sec-desc">点击缩略图切换实机画面，点击主图全屏放大，所有入口浏览器直玩。</p>
       </div>
 
-      <div class="flag-list">
-        <!-- 1. 西行·迷踪 -->
-        <article class="flag">
-          <div class="f-media">
-            <a class="f-main" href="https://candy-985.github.io/xixing-mizong-v830/" target="_blank">
-              <img src="./assets/wukong_cover.jpg" alt="西行·迷踪 V8.4.0" />
-            </a>
-            <div class="f-thumbs">
-              <div class="f-thumb"><img src="./assets/wukong_staff.jpg" alt="水墨三段棍法" /><span>骨骼实追 · 水墨飞白三段棍法</span></div>
-              <div class="f-thumb"><img src="./assets/wukong_swap.jpg" alt="夺铃反转高潮" /><span>75ms 顿帧 · 夺铃攻守反转</span></div>
+      <div class="flag-stack">
+        <!-- WORK 01: 西行·迷踪 -->
+        <article class="spot-card flag" data-gallery>
+          <div class="f-gallery">
+            <div class="f-hero-img" data-lb-trigger>
+              <img src="./assets/wukong_cover.jpg" alt="西行·迷踪 V8.4.0 主视觉" />
+              <span class="zoom-hint">点击放大</span>
+              <div class="f-hero-cap">
+                <span data-cap>V8.4.0 桃溪白骨岭实机主视觉</span>
+                <span style="font-family:var(--mono);font-size:11px;color:var(--mint);">WebGL2 · 185 FPS</span>
+              </div>
+            </div>
+            <div class="f-strip">
+              <button class="f-thumb active" type="button" data-src="./assets/wukong_cover.jpg" data-label="V8.4.0 桃溪白骨岭实机主视觉">
+                <img src="./assets/wukong_cover.jpg" alt="主视觉" /><span>主视觉</span>
+              </button>
+              <button class="f-thumb" type="button" data-src="./assets/wukong_staff.jpg" data-label="骨骼实追 · 4× 圆弧细分水墨三段棍法">
+                <img src="./assets/wukong_staff.jpg" alt="水墨棍法" /><span>水墨三段棍</span>
+              </button>
+              <button class="f-thumb" type="button" data-src="./assets/wukong_swap.jpg" data-label="75ms 顿帧震屏 · 金铃夺响攻守反转">
+                <img src="./assets/wukong_swap.jpg" alt="夺铃反转" /><span>夺铃反转</span>
+              </button>
             </div>
           </div>
-          <div class="f-body">
+
+          <div class="f-info">
             <div>
-              <div class="f-tag-row">
-                <span class="chip">FLAGSHIP 01</span>
-                <span class="chip g">桌面 185 FPS / 移动 161.9 FPS</span>
-                <span class="chip n">Three.js / WebGL2</span>
-                <span class="chip n">108,810 面骨骼雕刻</span>
+              <div class="f-top-meta">
+                <span class="f-idx">FLAGSHIP 01 · THREE.JS / WEBGL2</span>
+                <span class="badge mint">185 FPS · 0 报错</span>
               </div>
-              <h3 class="f-title" style="margin-top:10px;">《西行·迷踪》V8.4.0 <small>东方水墨国风 3D 非对称追逃大作</small></h3>
+              <h3 class="f-title">《西行·迷踪》V8.4.0</h3>
+              <div class="f-subtitle">东方水墨国风 3D 非对称追逃交互引擎</div>
             </div>
+
+            <div class="f-specs">
+              <div class="f-spec"><div class="sv mint">185 / 161.9</div><div class="sk">桌面 / 触屏 FPS</div></div>
+              <div class="f-spec"><div class="sv">108,810 面</div><div class="sk">悟空精雕 · 29 骨骼</div></div>
+              <div class="f-spec"><div class="sv gold">33 项 Skills</div><div class="sk">全链路开源沉淀</div></div>
+            </div>
+
             <p class="f-desc">
-              取材自《三打白骨精》的<b>纯离线单页 3D 追逃交互体验</b>。60 秒高能“金铃夺响”瞬间攻守互换，兼具黑神话级东方写实美学与移动端极致触控手感。
+              取材自《三打白骨精》的<b>纯离线单页 3D 追逃作品</b>。60 秒“金铃夺响”瞬间攻守互换，全作零外部联网依赖，浏览器秒开直玩，完整覆盖键鼠与移动端横屏触控。
             </p>
-            <ul class="f-ul">
-              <li><b>高精 3D 资产与着色器</b>：9 角色高精雕刻（8 通道动态表情 + 唇形联动）、26.6 万顶点桃溪白骨岭 8 大地标，自研 4× 圆弧细分单 Pass 水墨挥砍轨迹与深度写入 Fresnel 灵影残影。</li>
-              <li><b>八大独立 3D 玄法与 33 条物理音效</b>：三阶祥云筋斗云、火眼扫波、书法「定」字印、古铜金钟罩、立体白骨追魂索与体积迷魂雾；32kHz 多层物理合成战斗音效。</li>
-              <li><b>工业级验证与开源沉淀</b>：通过 48 局 AI 对抗与横竖屏自动化回归，零控制台报错；同步开源 <b>33 项 Blender→Three.js 游戏开发 Skills 矩阵</b>。</li>
+            <ul class="f-points">
+              <li><b>资产与水墨着色</b>：9 角色 8 通道动态表情精雕、26.6 万顶点桃溪白骨岭 8 大地标，自研 4× 圆弧单 Pass 水墨挥砍轨迹与深度写入 Fresnel 灵影残影。</li>
+              <li><b>玄法、音频与回归</b>：8 大独立 3D 玄法 + 33 条 32kHz 物理合成音效；通过 48 局 AI 对抗无头回归，<code>gl.getError() === 0</code>。</li>
             </ul>
             <div class="f-actions">
-              <a class="btn btn-teal btn-sm" href="https://candy-985.github.io/xixing-mizong-v830/" target="_blank">▶ 桌面端在线直玩 ↗</a>
-              <a class="btn btn-glass btn-sm" href="https://candy-985.github.io/xixing-mizong-v830/mobile/" target="_blank">📱 手机端直玩 ↗</a>
-              <a class="btn btn-glass btn-sm" href="https://github.com/Candy-985/xixing-mizong-v830" target="_blank">GitHub 源码与 33 Skills ↗</a>
+              <a class="btn btn-primary btn-sm" href="https://candy-985.github.io/xixing-mizong-v830/" target="_blank" rel="noopener">▶ 桌面端直玩 ↗</a>
+              <a class="btn btn-subtle btn-sm" href="https://candy-985.github.io/xixing-mizong-v830/mobile/" target="_blank" rel="noopener">▸ 手机端直玩 ↗</a>
+              <a class="btn btn-subtle btn-sm" href="https://github.com/Candy-985/xixing-mizong-v830" target="_blank" rel="noopener">GitHub 源码与 33 Skills ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- 2. 拯救梵高 (REAL PLAYABLE ORIGINAL GAME) -->
-        <article class="flag vg">
-          <div class="f-media">
-            <a class="f-main" href="./games/vangogh-solo/" target="_blank">
+        <!-- WORK 02: 拯救梵高 -->
+        <article class="spot-card flag vg" data-gallery>
+          <div class="f-gallery">
+            <div class="f-hero-img" data-lb-trigger>
               <img src="./assets/vg_gallery.jpg" alt="拯救梵高 3D 画廊实机主画面" />
-            </a>
-            <div class="f-thumbs">
-              <div class="f-thumb"><img src="./assets/vg_wheat.jpg" alt="麦田与丝柏实机" /><span>《麦田与丝柏》· 乘风拾色起飞</span></div>
-              <div class="f-thumb"><img src="./assets/vg_river.jpg" alt="罗讷河上的星夜实机" /><span>《罗讷河上的星夜》· 跃浪寻信</span></div>
+              <span class="zoom-hint">点击放大</span>
+              <div class="f-hero-cap">
+                <span data-cap>3D 画廊序幕 · 捡起文森特未寄出的信</span>
+                <span style="font-family:var(--mono);font-size:11px;color:var(--gold);">单人 / 双人双版上线</span>
+              </div>
             </div>
-            <div class="vg-box">
+            <div class="f-strip">
+              <button class="f-thumb active" type="button" data-src="./assets/vg_gallery.jpg" data-label="3D 画廊序幕 · 捡起文森特未寄出的信">
+                <img src="./assets/vg_gallery.jpg" alt="3D 画廊" /><span>3D 画廊</span>
+              </button>
+              <button class="f-thumb" type="button" data-src="./assets/vg_wheat.jpg" data-label="第一幕《麦田与丝柏》· 乘风拾色与旋风起飞">
+                <img src="./assets/vg_wheat.jpg" alt="麦田与丝柏" /><span>麦田与丝柏</span>
+              </button>
+              <button class="f-thumb" type="button" data-src="./assets/vg_river.jpg" data-label="第二幕《罗讷河上的星夜》· 跃浪寻信与折纸船">
+                <img src="./assets/vg_river.jpg" alt="罗讷河星夜" /><span>罗讷河星夜</span>
+              </button>
+            </div>
+            <div class="vg-switcher">
               <div class="vg-tabs" id="vgTabs">
                 <button class="vg-tab active" data-act="0" type="button">01 麦田</button>
                 <button class="vg-tab" data-act="1" type="button">02 罗讷河</button>
@@ -430,350 +1443,498 @@
               </div>
             </div>
           </div>
-          <div class="f-body">
+
+          <div class="f-info">
             <div>
-              <div class="f-tag-row">
-                <span class="chip g">FLAGSHIP 02 · 原游戏双版上线</span>
-                <span class="chip">Three.js 3D 四幕入画</span>
-                <span class="chip n">重力感应 + 拼画手绘</span>
-                <span class="chip n">同屏双人送风合影</span>
+              <div class="f-top-meta">
+                <span class="f-idx">FLAGSHIP 02 · THREE.JS 3D 名画入画</span>
+                <span class="badge gold">抖音互动空间双版上线</span>
               </div>
-              <h3 class="f-title" style="margin-top:10px;">《拯救梵高》单人版 &amp; 双人版 <small>Three.js 3D 名画入画冒险 · 抖音互动空间双版已上线</small></h3>
+              <h3 class="f-title">《拯救梵高》单人版 &amp; 双人版</h3>
+              <div class="f-subtitle">原生 Three.js 离线单页 · 四幕入画冒险与同屏双人送风</div>
             </div>
+
+            <div class="f-specs">
+              <div class="f-spec"><div class="sv gold">4 幕 + 终章</div><div class="sk">12 星解锁《明天》</div></div>
+              <div class="f-spec"><div class="sv">7.33 / 6.75 MB</div><div class="sk">零外链离线单页</div></div>
+              <div class="f-spec"><div class="sv mint">同屏双人</div><div class="sk">互助送风 + 合影</div></div>
+            </div>
+
             <p class="f-desc">
-              灵感来自梵高笔下麦浪、星涡与灯影里<b>“看得见的风”</b>：画廊里十岁孩子捡到文森特写给提奥的未寄之信，横握手机走入四幅传世名画，乘风寻线索、拼回画作并亲手修画，赶在那一夜之前替他找到回音。
+              灵感来自梵高笔下<b>“看得见的风”</b>：横握手机步入四幅传世名画的 3D 流动世界，支持重力感应与触控滑翔，跑完拼回画片并亲手<b>画风 / 折纸船 / 放草帽 / 翻画背</b>修画。
             </p>
-            <ul class="f-ul">
-              <li><b>单人版（<code>tt48013ebcd6769bc121</code> · 7.33 MB）</b>：完整四幕 3D 跑酷滑翔（支持触控 &amp; 重力感应 &amp;「静听」导引）+ 拼画后亲手<b>画风 / 折纸船 / 放草帽 / 翻画背</b>，集齐 12 星解锁隐藏终章《明天》。</li>
-              <li><b>双人版（<code>ttf8708ecd66072bbb21</code> · 6.75 MB）</b>：孩子与小邮差在展厅挥手换围巾，一台手机<b>左右同屏双人操控</b>共闯《麦田与丝柏》，互按「送风」加速并定格专属并肩合影（亦支持电脑同行）。</li>
-              <li><b>直连雾客松「AI × 文旅」核心底座</b>：原生 Three.js 离线单页零外链加载，可直接将此套 3D 入画 + 同屏双人互动范式迁移至重庆洪崖洞、磁器口与巴渝非遗！</li>
+            <ul class="f-points">
+              <li><b>单人版（<code>tt48013ebcd6769bc121</code>）</b>：完整四幕 3D 跑酷滑翔、触控拼画修画、重力传感器适配与隐藏终章《明天》。</li>
+              <li><b>双人版（<code>ttf8708ecd66072bbb21</code>）</b>：孩子 × 小邮差一台手机左右分屏共闯麦田，互按「送风」加速并定格并肩合影（支持电脑同行）。</li>
             </ul>
-            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 10px;background:rgba(251,191,36,0.08);border:1px solid var(--line-gold);border-radius:10px;">
-              <img src="./assets/qr_vg_solo.png" alt="单人版抖音码" style="width:66px;height:66px;background:#FFF;padding:3px;border-radius:6px;image-rendering:pixelated;" />
-              <img src="./assets/qr_vg_duo.png" alt="双人版抖音码" style="width:66px;height:66px;background:#FFF;padding:3px;border-radius:6px;image-rendering:pixelated;" />
-              <div style="font-size:12px;color:#FDE68A;line-height:1.5;">
-                <b>抖音 App 扫码真机体验（官方已上线）</b><br/>
-                <span style="color:var(--ink-2);">左：单人四幕版 (<code>tt48013ebcd6769bc121</code>) ｜ 右：同屏双人版 (<code>ttf8708ecd66072bbb21</code>)</span>
+            <div class="qr-bar">
+              <img src="./assets/qr_vg_solo.png" alt="拯救梵高单人版抖音码" data-lb-img data-lb-cap="抖音 App 扫码体验：《拯救梵高》单人版 (tt48013ebcd6769bc121)" />
+              <img src="./assets/qr_vg_duo.png" alt="拯救梵高双人版抖音码" data-lb-img data-lb-cap="抖音 App 扫码体验：《拯救梵高》双人同屏版 (ttf8708ecd66072bbb21)" />
+              <div class="qr-bar-txt">
+                <b>抖音 App 扫码真机体验（点击二维码可放大）</b><br/>
+                左：单人四幕版 <code>tt48013ebcd6769bc121</code> ｜ 右：双人同屏版 <code>ttf8708ecd66072bbb21</code>
               </div>
             </div>
             <div class="f-actions">
-              <a class="btn btn-gold btn-sm" href="./games/vangogh-solo/" target="_blank">▶ 浏览器直玩《拯救梵高》单人原版 ↗</a>
-              <a class="btn btn-teal btn-sm" href="./games/vangogh-duo/" target="_blank">▶ 浏览器直玩《拯救梵高》双人原版 ↗</a>
+              <a class="btn btn-gold btn-sm" href="./games/vangogh-solo/" target="_blank" rel="noopener">▶ 浏览器直玩单人原版 ↗</a>
+              <a class="btn btn-subtle btn-sm" href="./games/vangogh-duo/" target="_blank" rel="noopener">▶ 浏览器直玩双人原版 ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- 3. 星跃远征 -->
-        <article class="flag">
-          <div class="f-media">
-            <a class="f-main" href="https://le3334515-tech.github.io/starhop-expedition/" target="_blank">
-              <img src="./assets/starhop_cover.jpg" alt="星跃远征 50关远征" />
-            </a>
-            <div class="f-thumbs">
-              <div class="f-thumb"><img src="./assets/starhop_parry.jpg" alt="精准格挡特效" /><span>0.16s 精准格挡与逐帧刀光</span></div>
-              <div class="f-thumb"><img src="./assets/starhop_boss.jpg" alt="终蚀王庭首领" /><span>50 关终局首领 · 终蚀王庭</span></div>
+        <!-- WORK 03: 星跃远征 -->
+        <article class="spot-card flag" data-gallery>
+          <div class="f-gallery">
+            <div class="f-hero-img" data-lb-trigger>
+              <img src="./assets/starhop_cover.jpg" alt="星跃远征 50关远征封面" />
+              <span class="zoom-hint">点击放大</span>
+              <div class="f-hero-cap">
+                <span data-cap>《星跃远征：天仪突围》v11 · 五大地貌远征</span>
+                <span style="font-family:var(--mono);font-size:11px;color:var(--gold);">50 关 · 10 Boss</span>
+              </div>
+            </div>
+            <div class="f-strip">
+              <button class="f-thumb active" type="button" data-src="./assets/starhop_cover.jpg" data-label="《星跃远征：天仪突围》v11 · 五大地貌远征">
+                <img src="./assets/starhop_cover.jpg" alt="主封面" /><span>主封面</span>
+              </button>
+              <button class="f-thumb lift" type="button" data-src="./assets/starhop_parry.jpg" data-label="0.16s 精准格挡取消窗口与逐帧刀光特效">
+                <img src="./assets/starhop_parry.jpg" alt="精准格挡" /><span>0.16s 格挡</span>
+              </button>
+              <button class="f-thumb lift" type="button" data-src="./assets/starhop_boss.jpg" data-label="第 50 关终局王庭首领 · 双阶段独立招式轮转">
+                <img src="./assets/starhop_boss.jpg" alt="终局首领" /><span>终局首领</span>
+              </button>
             </div>
           </div>
-          <div class="f-body">
+
+          <div class="f-info">
             <div>
-              <div class="f-tag-row">
-                <span class="chip">FLAGSHIP 03</span>
-                <span class="chip g">5 大地貌 · 10 王庭 · 50 关</span>
-                <span class="chip n">384 帧生成姿态特效</span>
-                <span class="chip n">四人联机架构</span>
+              <div class="f-top-meta">
+                <span class="f-idx">FLAGSHIP 03 · ACTION ROGUELITE &amp; CO-OP</span>
+                <span class="badge">50 关 · 四人联机</span>
               </div>
-              <h3 class="f-title" style="margin-top:10px;">《星跃远征：天仪突围》v11 <small>东方暗黑像素横版动作肉鸽</small></h3>
+              <h3 class="f-title">《星跃远征：天仪突围》v11</h3>
+              <div class="f-subtitle">东方暗黑像素横版动作肉鸽与多人同步架构</div>
             </div>
+
+            <div class="f-specs">
+              <div class="f-spec"><div class="sv gold">50 关 / 10 Boss</div><div class="sk">五大地貌 · 双阶段</div></div>
+              <div class="f-spec"><div class="sv">384 帧</div><div class="sk">AI 姿态 + 逐帧特效</div></div>
+              <div class="f-spec"><div class="sv mint">0.16s 格挡</div><div class="sk">三武器连携取消</div></div>
+            </div>
+
             <p class="f-desc">
-              深度攻坚升级的高完成度动作肉鸽作品：跨越沉钟修院、赤炉铸城、霜晶王庭、瘟绿根窟、星蚀圣域<b>五大迥异地貌</b>，直面<b>十位独立招式轮转的二阶段王庭首领</b>。
+              跨越沉钟修院、赤炉铸城、霜晶王庭、瘟绿根窟与星蚀圣域<b>五大迥异地貌</b>，直面十位独立招式轮转的双阶段王庭首领，兼顾硬核动作手感与移动端自定义多指布局。
             </p>
-            <ul class="f-ul">
-              <li><b>硬核动作机制与 AI 资产管线</b>：星陨短刃 / 余烬法杖 / 星环飞轮三武器自由连携、0.16s 精准格挡与取消窗口；AI 批量生成 <b>240 帧首领/怪物姿态 + 144 帧逐帧战斗特效</b>并自动校验非空。</li>
-              <li><b>全链工程与多人同步</b>：支持单人远征、双人竞速与四人合作同步；通过 Playwright 多武器多种子真实输入通关回归，配备手机自定义多指触控布局与 A3 典藏海报全套交付。</li>
+            <ul class="f-points">
+              <li><b>三武器机制与资产管线</b>：星陨短刃 / 余烬法杖 / 星环飞轮连携；AI 批量产出 <b>240 帧首领姿态 + 144 帧战斗特效</b>并经自动化脚本非空校验。</li>
+              <li><b>多人同步与无头通关回归</b>：支持单人远征、双人竞速与四人合作同步，通过 Playwright 多武器多种子真实输入通关回归。</li>
             </ul>
             <div class="f-actions">
-              <a class="btn btn-gold btn-sm" href="https://le3334515-tech.github.io/starhop-expedition/" target="_blank">▶ 在线直玩 50 关远征 ↗</a>
-              <a class="btn btn-glass btn-sm" href="https://le3334515-tech.github.io/starhop-expedition/classic/?v=5.2.22" target="_blank">经典玄阙同征多人版 ↗</a>
+              <a class="btn btn-primary btn-sm" href="https://le3334515-tech.github.io/starhop-expedition/" target="_blank" rel="noopener">▶ 直玩 50 关远征 ↗</a>
+              <a class="btn btn-subtle btn-sm" href="https://le3334515-tech.github.io/starhop-expedition/classic/?v=5.2.22" target="_blank" rel="noopener">经典玄阙同征多人版 ↗</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- AI x TOURISM & ECOSYSTEM -->
-    <section class="sec" id="tourism">
+    <!-- 02 CREATOR MEDIA MATRIX -->
+    <section class="sec" id="creator">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">02 · AI × CULTURAL TOURISM &amp; FULL-STACK MATRIX</div>
-          <h2 class="sec-title">非遗活化 · 建筑数字孪生 · 纯代码 WebGPU 3D 生态</h2>
+          <div class="sec-kicker">02 · CREATOR MEDIA MATRIX</div>
+          <h2 class="sec-title">双抖音账号内容与传播数据</h2>
         </div>
-        <div class="sec-note">全部真实落地 · 点开即验</div>
+        <p class="sec-desc">全量数据实时核验 · 硬核技术作品产出 × 640 万+ 播放一线传播验证</p>
       </div>
 
-      <div class="grid-2" style="margin-bottom:18px;">
-        <article class="p-card">
-          <div class="iron-media">
-            <a class="p-img" href="https://candy-985.github.io/iron-flower-night/" target="_blank">
-              <img src="./assets/card_iron.jpg" alt="非遗打铁花" />
+      <div class="dy-kpi-strip">
+        <div class="dy-mini"><div class="n gold">11.3 万+</div><div class="k">双号累计获赞</div></div>
+        <div class="dy-mini"><div class="n mint">2,196</div><div class="k">双号累计粉丝</div></div>
+        <div class="dy-mini"><div class="n">640 万+</div><div class="k">累计作品播放</div></div>
+        <div class="dy-mini"><div class="n">20.5 万+</div><div class="k">累计评论互动</div></div>
+        <div class="dy-mini"><div class="n gold">73 支</div><div class="k">公开上线作品</div></div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Account 1: 雾渐起. -->
+        <article class="spot-card acct-card wu">
+          <div class="acct-head">
+            <div class="acct-id-row">
+              <div class="acct-ava">雾</div>
+              <div>
+                <div class="acct-name">雾渐起.</div>
+                <div class="acct-role">爆款传播 × AI 认知与数理思维阵地</div>
+              </div>
+            </div>
+            <button class="copy-id" type="button" data-copy="76239209155" data-copy-msg="已复制「雾渐起.」抖音号 76239209155">ID 76239209155 ⎘</button>
+          </div>
+
+          <div class="acct-stats">
+            <div class="as-box hi"><div class="v">10.3 万</div><div class="l">累计获赞</div></div>
+            <div class="as-box"><div class="v">1,918</div><div class="l">粉丝量</div></div>
+            <div class="as-box hi"><div class="v">640 万+</div><div class="l">累计播放</div></div>
+            <div class="as-box"><div class="v">38</div><div class="l">公开作品</div></div>
+          </div>
+
+          <div class="hit-list">
+            <div class="hit-item">
+              <div class="hit-row"><span>单条最高破圈热作（评论 20.3 万+ · 收藏 6,264）</span><span class="val">494 万播 · 7.5 万赞</span></div>
+              <div class="hit-track"><div class="hit-fill" style="width:100%;"></div></div>
+            </div>
+            <div class="hit-item">
+              <div class="hit-row"><span>AI 专题《谁是真神 #AI #claude》（收藏 6,328）</span><span class="val">95.8 万播 · 1.8 万赞</span></div>
+              <div class="hit-track"><div class="hit-fill" style="width:74%;"></div></div>
+            </div>
+            <div class="hit-item">
+              <div class="hit-row"><span>数理共鸣《原来我被困在了初等数学的牢笼里》</span><span class="val">15.6 万播 · 3,275 赞</span></div>
+              <div class="hit-track"><div class="hit-fill" style="width:42%;"></div></div>
+            </div>
+            <div class="hit-item">
+              <div class="hit-row"><span>AI 编程《众神归位！#vibecoding》（收藏比 41.6%）</span><span class="val">10.7 万播 · 1,522 赞</span></div>
+              <div class="hit-track"><div class="hit-fill" style="width:32%;"></div></div>
+            </div>
+          </div>
+
+          <div class="acct-foot">
+            <a href="https://www.douyin.com/user/MS4wLjABAAAAB73z13coB9Aii8ttauXvahIicHzwQjpKU9yx8YfSQ_w" target="_blank" rel="noopener">访问「雾渐起.」抖音主页 ↗</a>
+            <span>收藏 1.49 万+ · 分享 9,610+</span>
+          </div>
+        </article>
+
+        <!-- Account 2: Cd -->
+        <article class="spot-card acct-card cd">
+          <div class="acct-head">
+            <div class="acct-id-row">
+              <div class="acct-ava">Cd</div>
+              <div>
+                <div class="acct-name">Cd</div>
+                <div class="acct-role">纯代码 WebGPU 3D · Blender · AI 实测展厅</div>
+              </div>
+            </div>
+            <button class="copy-id" type="button" data-copy="51246286950" data-copy-msg="已复制「Cd」抖音号 51246286950">ID 51246286950 ⎘</button>
+          </div>
+
+          <div class="acct-stats">
+            <div class="as-box hi"><div class="v">9,883</div><div class="l">累计获赞</div></div>
+            <div class="as-box"><div class="v">278</div><div class="l">粉丝量</div></div>
+            <div class="as-box hi"><div class="v">35</div><div class="l">公开作品</div></div>
+            <div class="as-box"><div class="v">53 人</div><div class="l">AI 交流群</div></div>
+          </div>
+
+          <div class="hit-list">
+            <div class="hit-item">
+              <div class="hit-row"><span>高校热梗《不愧是广东唯一 985》（转发/赞近 1:1）</span><span class="val">2,703 赞</span></div>
+              <div class="hit-track"><div class="hit-fill" style="width:94%;"></div></div>
+            </div>
+            <div class="hit-item">
+              <div class="hit-row"><span>Blender 4K 数字孪生《翠亨记忆》65 秒航拍成片</span><span class="val">2,239 赞</span></div>
+              <div class="hit-track"><div class="hit-fill" style="width:82%;"></div></div>
+            </div>
+            <div class="hit-item">
+              <div class="hit-row"><span>AI 大模型实测合拍《这难道是 DeepSeek 的上限了吗》</span><span class="val">2,183 赞</span></div>
+              <div class="hit-track"><div class="hit-fill" style="width:80%;"></div></div>
+            </div>
+            <div class="hit-item">
+              <div class="hit-row"><span>纯代码 WebGPU 城市地标矩阵（《天坛》《上海》等 25+ 支）</span><span class="val">零外模 · 1080p60</span></div>
+              <div class="hit-track"><div class="hit-fill" style="width:65%;"></div></div>
+            </div>
+          </div>
+
+          <div class="acct-foot">
+            <a href="https://www.douyin.com/user/MS4wLjABAAAAw7GTvN9B1YSP2OiT_fJrIBrsGa1Eq_c5ktbxGQK4y_KI2Dviouc41MllhMu22als" target="_blank" rel="noopener">访问「Cd」抖音主页 ↗</a>
+            <span>近期两周获赞翻倍跃升近万</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 ECOSYSTEM BENTO GALLERY -->
+    <section class="sec" id="ecosystem">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker mint">03 · 3D, DIGITAL TWIN &amp; PROTOTYPES</div>
+          <h2 class="sec-title">非遗引擎 · 数字孪生 · 纯代码 3D 与应用生态</h2>
+        </div>
+        <p class="sec-desc">全部作品均已真实上线或开源，按领域筛选一键查阅。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="f-pill active" data-filter="all" type="button">全部 (8)</button>
+        <button class="f-pill" data-filter="3d" type="button">3D 与数字孪生</button>
+        <button class="f-pill" data-filter="webgpu" type="button">纯代码 WebGPU</button>
+        <button class="f-pill" data-filter="game" type="button">H5 互动游戏</button>
+        <button class="f-pill" data-filter="ai" type="button">AI 全栈应用</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;" id="topEcoGrid">
+        <article class="spot-card eco-card" data-cats="3d game">
+          <div class="iron-row">
+            <a class="eco-img contain" href="https://candy-985.github.io/iron-flower-night/" target="_blank" rel="noopener">
+              <img src="./assets/card_iron.jpg" alt="非遗打铁花·星河夜场" />
             </a>
-            <div class="qr-card">
-              <img src="./assets/qr_iron_flower.png" alt="抖音扫码玩" />
+            <div class="mini-qr">
+              <img src="./assets/qr_iron_flower.png" alt="抖音扫码玩非遗打铁花" data-lb-img data-lb-cap="抖音 App 扫码直玩：《非遗打铁花 · 星河夜场》兴趣卡" />
               <span>抖音扫码<br/>真机直玩兴趣卡</span>
             </div>
           </div>
+          <span class="eco-tag">CANVAS 2D 物理引擎 · OPENCARD + NESTJS</span>
           <h3>《非遗打铁花 · 星河夜场》｜国家级非遗物理光影</h3>
-          <p>自研 Canvas 2D 热力学粒子色温衰减引擎（14 点弯曲拖尾 + 38% 二次氧化迸裂 + 15 层镜湖波光），同步落地抖音信息流兴趣卡（OpenCard + NestJS 双端续档）与零依赖 HTML5 在线版。</p>
-          <div class="meta">
-            <a href="https://candy-985.github.io/iron-flower-night/" target="_blank">▶ 在线直玩 ↗</a>
-            <a href="https://github.com/Candy-985/iron-flower-night" target="_blank">GitHub ↗</a>
+          <p>以 1600°C 打铁花为原型，自研热力学粒子色温衰减引擎（14 点弯曲星瀑拖尾 + 38% 二次氧化迸裂 + 15 层镜湖波光），同步落地抖音信息流兴趣卡（<code>x-tt-openid</code> 双端续档）与零依赖 HTML5 在线版。</p>
+          <div class="eco-foot">
+            <a href="https://candy-985.github.io/iron-flower-night/" target="_blank" rel="noopener">▶ 在线直玩 ↗</a>
+            <a href="https://github.com/Candy-985/iron-flower-night" target="_blank" rel="noopener">GitHub 源码 ↗</a>
           </div>
         </article>
 
-        <article class="p-card">
-          <a class="p-img" href="https://github.com/Candy-985/modeling" target="_blank">
-            <img src="./assets/modeling_dawn.jpg" alt="翠亨记忆 Blender 4K" />
+        <article class="spot-card eco-card" data-cats="3d">
+          <a class="eco-img" href="https://github.com/Candy-985/modeling" target="_blank" rel="noopener">
+            <img src="./assets/modeling_dawn.jpg" alt="翠亨记忆 Blender 4K 数字孪生" />
           </a>
+          <span class="eco-tag">BLENDER 5.3 · 4K 航拍 · 抖音单条 2,239 赞</span>
           <h3>《翠亨记忆》｜Blender 5.3 建筑级 3D 数字孪生漫游</h3>
-          <p>三维重建历史名校中山纪念中学翠亨校本部，交付光影/漫游全套 Blender 工程、65 秒 4K《翠亨晨钟》航拍成片（<b>抖音单条获赞 2,239</b>）与离线 HTML 交互建筑导览，验证大尺度文旅地标重建与传播力。</p>
-          <div class="meta">
-            <a href="https://github.com/Candy-985/modeling" target="_blank">▶ GitHub LFS 开源仓库 ↗</a>
-            <span style="color:var(--gold)">Blender 5.3 · 4K</span>
-          </div>
-        </article>
-      </div>
-
-      <!-- DUAL DOUYIN ACCOUNTS DATA MATRIX -->
-      <div class="grid-2" style="margin-bottom:18px;">
-        <article class="p-card" style="border-color:var(--line-gold);background:linear-gradient(135deg,rgba(180,83,9,0.16),rgba(15,23,42,0.82));">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h3 style="color:#FDE68A;">抖音号 ①「雾渐起.」｜爆款传播 × AI 认知阵地</h3>
-            <span class="chip g">抖音号 76239209155</span>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0;">
-            <div style="background:rgba(7,12,22,0.65);border:1px solid var(--line-gold);border-radius:8px;padding:8px 6px;text-align:center;">
-              <div style="font-family:var(--mono);font-size:17px;font-weight:900;color:var(--gold);">10.3 万</div>
-              <div style="font-size:11px;color:var(--ink-2);">累计获赞</div>
-            </div>
-            <div style="background:rgba(7,12,22,0.65);border:1px solid var(--line);border-radius:8px;padding:8px 6px;text-align:center;">
-              <div style="font-family:var(--mono);font-size:17px;font-weight:900;color:#FFF;">1,918</div>
-              <div style="font-size:11px;color:var(--ink-2);">粉丝量</div>
-            </div>
-            <div style="background:rgba(7,12,22,0.65);border:1px solid var(--line);border-radius:8px;padding:8px 6px;text-align:center;">
-              <div style="font-family:var(--mono);font-size:17px;font-weight:900;color:var(--teal);">640 万+</div>
-              <div style="font-size:11px;color:var(--ink-2);">累计播放</div>
-            </div>
-            <div style="background:rgba(7,12,22,0.65);border:1px solid var(--line);border-radius:8px;padding:8px 6px;text-align:center;">
-              <div style="font-family:var(--mono);font-size:17px;font-weight:900;color:#FFF;">38</div>
-              <div style="font-size:11px;color:var(--ink-2);">公开作品</div>
-            </div>
-          </div>
-          <p>累计评论 <b>20.5 万+</b>、收藏 <b>1.49 万+</b>、分享 <b>9,610+</b>：AI 专题《谁是真神 #AI #claude》单条 <b>95.8 万播放 · 1.8 万赞</b>，数理/编程干货《初等数学牢笼》《众神归位》均破 <b>10 万+ 播放</b>（单条峰值 494 万播 · 7.5 万赞）。</p>
-          <div class="meta">
-            <a href="https://www.douyin.com/user/MS4wLjABAAAAB73z13coB9Aii8ttauXvahIicHzwQjpKU9yx8YfSQ_w" target="_blank">▶ 查看「雾渐起.」抖音主页 ↗</a>
-            <span style="color:var(--gold);">单条峰值 494 万播</span>
-          </div>
-        </article>
-
-        <article class="p-card" style="border-color:var(--line-teal);background:linear-gradient(135deg,rgba(15,118,110,0.16),rgba(15,23,42,0.82));">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h3 style="color:#99F6E4;">抖音号 ②「Cd」｜硬核 3D / WebGPU 作品展厅</h3>
-            <span class="chip">抖音号 51246286950</span>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0;">
-            <div style="background:rgba(7,12,22,0.65);border:1px solid var(--line-teal);border-radius:8px;padding:8px 6px;text-align:center;">
-              <div style="font-family:var(--mono);font-size:17px;font-weight:900;color:var(--teal);">9,883</div>
-              <div style="font-size:11px;color:var(--ink-2);">累计获赞</div>
-            </div>
-            <div style="background:rgba(7,12,22,0.65);border:1px solid var(--line);border-radius:8px;padding:8px 6px;text-align:center;">
-              <div style="font-family:var(--mono);font-size:17px;font-weight:900;color:#FFF;">278</div>
-              <div style="font-size:11px;color:var(--ink-2);">粉丝量</div>
-            </div>
-            <div style="background:rgba(7,12,22,0.65);border:1px solid var(--line);border-radius:8px;padding:8px 6px;text-align:center;">
-              <div style="font-family:var(--mono);font-size:17px;font-weight:900;color:var(--gold);">35</div>
-              <div style="font-size:11px;color:var(--ink-2);">公开作品</div>
-            </div>
-            <div style="background:rgba(7,12,22,0.65);border:1px solid var(--line);border-radius:8px;padding:8px 6px;text-align:center;">
-              <div style="font-family:var(--mono);font-size:17px;font-weight:900;color:#FFF;">53 人</div>
-              <div style="font-size:11px;color:var(--ink-2);">AI 交流社群</div>
-            </div>
-          </div>
-          <p>垂直深耕纯代码 WebGPU 3D 渲染、Blender 数字孪生与 VibeCoding 实测：代表作《翠亨记忆》Blender 航拍单条 <b>2,239 赞</b>、AI 大模型实测合拍 <b>2,183 赞</b>、高校破圈热作 <b>2,703 赞</b>，两周获赞翻倍跃升近万。</p>
-          <div class="meta">
-            <a href="https://www.douyin.com/user/MS4wLjABAAAAw7GTvN9B1YSP2OiT_fJrIBrsGa1Eq_c5ktbxGQK4y_KI2Dviouc41MllhMu22als" target="_blank">▶ 查看「Cd」抖音主页 ↗</a>
-            <span style="color:var(--teal);">双号合计 2,196 粉 · 11.3 万+ 赞</span>
+          <p>完整三维重建历史名校中山纪念中学翠亨校本部，交付精细版 / 光影版 / 漫游版工程、65 秒 4K《翠亨晨钟》航拍成片（<b>抖音单条获赞 2,239</b>）与离线 HTML 交互建筑导览，验证大尺度建筑三维重建交付力。</p>
+          <div class="eco-foot">
+            <a href="https://github.com/Candy-985/modeling" target="_blank" rel="noopener">▶ GitHub LFS 开源仓库 ↗</a>
+            <span style="color:var(--gold);">Blender 5.3 · 4K</span>
           </div>
         </article>
       </div>
 
       <div class="grid-3">
-        <article class="p-card">
-          <a class="p-img" href="https://v.douyin.com/DYW9Ufud1Bw" target="_blank"><img src="./assets/vibe_tiantan.jpg" alt="天坛祈年殿" /></a>
-          <h3>WebGPU《天坛·祈年殿》</h3>
-          <p>零外部模型，Python + WGSL 实时算出 22 万三角面五踩重昂斗拱与 2 万+ 孔明灯，卡准 105.5 BPM。</p>
-          <div class="meta"><a href="https://v.douyin.com/DYW9Ufud1Bw" target="_blank">▶ 抖音原片 ↗</a><span>纯代码 3D</span></div>
+        <article class="spot-card eco-card" data-cats="webgpu 3d">
+          <a class="eco-img" href="https://v.douyin.com/DYW9Ufud1Bw" target="_blank" rel="noopener"><img src="./assets/vibe_tiantan.jpg" alt="北京天坛祈年殿 WebGPU" /></a>
+          <span class="eco-tag">PYTHON + WGSL · 105.5 BPM</span>
+          <h3>WebGPU《北京天坛 · 祈年殿》</h3>
+          <p>零外部模型零实拍，实时算出 22 万三角面五踩重昂斗拱、镜面反射与 2 万+ 星尘孔明灯，精准卡拍。</p>
+          <div class="eco-foot"><a href="https://v.douyin.com/DYW9Ufud1Bw" target="_blank" rel="noopener">▶ 抖音原片 ↗</a><span>纯代码 3D</span></div>
         </article>
 
-        <article class="p-card">
-          <a class="p-img" href="https://v.douyin.com/y_MGSwd7x3A" target="_blank"><img src="./assets/vibe_shanghai.jpg" alt="上海陆家嘴" /></a>
+        <article class="spot-card eco-card" data-cats="webgpu 3d">
+          <a class="eco-img" href="https://v.douyin.com/y_MGSwd7x3A" target="_blank" rel="noopener"><img src="./assets/vibe_shanghai.jpg" alt="WELCOME TO SHANGHAI WebGPU" /></a>
+          <span class="eco-tag">WEBGPU VULKAN · 128 BPM</span>
           <h3>WebGPU《WELCOME TO SHANGHAI》</h3>
-          <p>纯代码生成 5,876 栋外滩/陆家嘴建筑与五通道光学管线；与「雾渐起. / Cd」双抖音号（2,196 粉 · 11.3 万+ 获赞）形成硬核技术×公域传播闭环。</p>
-          <div class="meta"><a href="https://v.douyin.com/y_MGSwd7x3A" target="_blank">▶ 抖音原片 ↗</a><span>128 BPM</span></div>
+          <p>程序化重构 5,876 栋陆家嘴与外滩建筑群，构建体积云海、黄浦江反射与动态模糊五通道光学管线。</p>
+          <div class="eco-foot"><a href="https://v.douyin.com/y_MGSwd7x3A" target="_blank" rel="noopener">▶ 抖音原片 ↗</a><span>一镜到底</span></div>
         </article>
 
-        <article class="p-card">
-          <a class="p-img" href="https://candy-985.github.io/polarity-serpent/" target="_blank"><img src="./assets/serpent_game.jpg" alt="极性贪吃蛇" /></a>
+        <article class="spot-card eco-card" data-cats="game">
+          <a class="eco-img" href="https://candy-985.github.io/polarity-serpent/" target="_blank" rel="noopener"><img src="./assets/serpent_game.jpg" alt="极性贪吃蛇" /></a>
+          <span class="eco-tag">HTML5 CANVAS · SINGLE FILE</span>
           <h3>《极性贪吃蛇 · 磁暴弹幕》</h3>
-          <p>贪吃蛇 × 斑鸠红蓝双极吸弹 × 射线法多边形闭环磁爆 × 肉鸽三选一，单文件零依赖爽玩。</p>
-          <div class="meta"><a href="https://candy-985.github.io/polarity-serpent/" target="_blank">▶ 在线直玩 ↗</a><a href="https://github.com/Candy-985/polarity-serpent" target="_blank">源码 ↗</a></div>
+          <p>贪吃蛇 × 斑鸠红蓝双极吸弹 × 射线法多边形闭环磁爆 × 肉鸽三选一，单文件零依赖高节奏爽玩。</p>
+          <div class="eco-foot"><a href="https://candy-985.github.io/polarity-serpent/" target="_blank" rel="noopener">▶ 在线直玩 ↗</a><a href="https://github.com/Candy-985/polarity-serpent" target="_blank" rel="noopener">源码 ↗</a></div>
         </article>
 
-        <article class="p-card">
-          <a class="p-img" href="https://candy-985.github.io/ai-audit-rush/" target="_blank"><img src="./assets/audit_game.jpg" alt="AI过审大作战" /></a>
+        <article class="spot-card eco-card" data-cats="game ai">
+          <a class="eco-img" href="https://candy-985.github.io/ai-audit-rush/" target="_blank" rel="noopener"><img src="./assets/audit_game.jpg" alt="AI 过审大作战" /></a>
+          <span class="eco-tag">AI SATIRE · 60S ARCADE</span>
           <h3>《AI 过审大作战》</h3>
-          <p>60 秒左右滑卡拍章拦截 rm -rf 删库与七指猫幻觉，穿插 512K 爆窗 /compact 压缩与弹幕墙。</p>
-          <div class="meta"><a href="https://candy-985.github.io/ai-audit-rush/" target="_blank">▶ 在线直玩 ↗</a><a href="https://github.com/Candy-985/ai-audit-rush" target="_blank">源码 ↗</a></div>
+          <p>60 秒滑卡拍章拦截 <code>rm -rf</code> 删库与七指猫等 18 类 AI 幻觉工单，穿插 512K 上下文爆窗 <code>/compact</code> 危机。</p>
+          <div class="eco-foot"><a href="https://candy-985.github.io/ai-audit-rush/" target="_blank" rel="noopener">▶ 在线直玩 ↗</a><a href="https://github.com/Candy-985/ai-audit-rush" target="_blank" rel="noopener">源码 ↗</a></div>
         </article>
 
-        <article class="p-card">
-          <div class="p-img"><img src="./assets/xingyuan_cover.jpg" alt="星鸢夜渡" /></div>
+        <article class="spot-card eco-card" data-cats="game">
+          <div class="eco-img"><img src="./assets/xingyuan_cover.jpg" alt="星鸢夜渡" /></div>
+          <span class="eco-tag">ORIGINAL PROTOTYPES</span>
           <h3>《星鸢夜渡》&amp;《跨界玩家》</h3>
-          <p>东方像素画线解谜×实时音律合奏（12 夜）；实时切换复古像素/赛博弹反/街机弹幕三维法则 9 关肉鸽。</p>
-          <div class="meta"><span style="color:var(--gold)">原创玩法原型库</span><span>H5 / Canvas</span></div>
+          <p>《星鸢夜渡》东方像素画线解谜 × 实时音律合奏；《跨界玩家》实时切换像素 / 赛博 / 街机三维法则 9 关肉鸽。</p>
+          <div class="eco-foot"><span style="color:var(--gold);">原创原型库</span><span>Canvas 2D</span></div>
         </article>
 
-        <article class="p-card">
-          <a class="p-img" href="https://xuyu-voice-ss4l4jfsras.qoder.zone/" target="_blank"><img src="./assets/qoder_home.jpg" alt="续语传心 AI 沟通应用" /></a>
+        <article class="spot-card eco-card" data-cats="ai">
+          <a class="eco-img" href="https://xuyu-voice-ss4l4jfsras.qoder.zone/" target="_blank" rel="noopener"><img src="./assets/qoder_home.jpg" alt="续语传心 AI 沟通应用" /></a>
+          <span class="eco-tag">AI ACCESSIBILITY · WEB APP</span>
           <h3>《续语传心》&amp;《表情包工厂》</h3>
-          <p>Qoder 面向构音障碍人群的无障碍 AI 沟通网页；抖音安全合规兴趣卡（80 模板 + pictureDetectV2）。</p>
-          <div class="meta"><a href="https://xuyu-voice-ss4l4jfsras.qoder.zone/" target="_blank">▶ 体验续语传心 ↗</a><span>AI Web</span></div>
+          <p>面向构音障碍人群的 AI 辅助沟通 Web 应用（关键词补全与大字播报）；《表情包工厂》80 模板 + 合规闭环。</p>
+          <div class="eco-foot"><a href="https://xuyu-voice-ss4l4jfsras.qoder.zone/" target="_blank" rel="noopener">▶ 体验续语传心 ↗</a><span>AI Web</span></div>
         </article>
       </div>
     </section>
 
-    <!-- HONORS & ENGINEERING -->
-    <section class="sec" id="honors">
+    <!-- 04 CREDENTIALS & ENGINEERING STACK -->
+    <section class="sec" id="credentials">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">03 · CREDENTIALS &amp; HARDWARE FOUNDATION</div>
-          <h2 class="sec-title">学霸硬核背书 × 软硬协同工程底盘</h2>
+          <div class="sec-kicker">04 · BACKGROUND &amp; ENGINEERING</div>
+          <h2 class="sec-title">学术背景 · 荣誉与全栈技术矩阵</h2>
         </div>
+        <p class="sec-desc">扎实的数理算法底座、实时图形渲染与软硬协同工程落地能力。</p>
       </div>
 
-      <div class="honors-panel">
-        <div>
-          <h3 style="font-size:18px; color:#FDE68A; margin-bottom:12px;">东莞理工学院 · 杨振宁创新班 · 自动化（2025 级）</h3>
-          <ul class="h-list">
-            <li><span>学业成绩 &amp; 综合测评双第一</span><span class="chip g">GPA 3.96 · 1/37</span></li>
-            <li><span>新世纪奖学金 &amp; 校级一等奖学金</span><span class="chip g">双奖兼得</span></li>
-            <li><span>第七届“华数杯”全国大学生数学建模竞赛</span><span class="chip g">国家级一等奖</span></li>
-            <li><span>“高教社杯”全国数模 / 全国数竞 / 数学能力挑战赛</span><span class="chip">多项省级奖项</span></li>
-            <li><span>“东城文脉·青春研旅”历史文化活化社会实践</span><span class="chip">百千万工程推优</span></li>
+      <div class="cred-grid">
+        <div class="spot-card cred-panel">
+          <div class="panel-title">
+            <span>教育背景与核心荣誉</span>
+            <small>2025 – PRESENT</small>
+          </div>
+          <div style="font-size:14px;color:var(--gold-soft);font-weight:700;">
+            东莞理工学院 · 杨振宁创新班 · 自动化专业（2025 级本科）
+          </div>
+          <ul class="honor-list">
+            <li><span>学业成绩 &amp; 综合测评双第一</span><span class="badge gold">GPA 3.96 · 1/37</span></li>
+            <li><span>2025–2026 学年新世纪奖学金 &amp; 校级一等奖学金</span><span class="badge gold">双奖兼得</span></li>
+            <li><span>第七届“华数杯”全国大学生数学建模竞赛</span><span class="badge gold">国家级一等奖</span></li>
+            <li><span>“高教社杯”全国数模 / 全国数竞 / 数学能力挑战赛</span><span class="badge mint">多项省级奖项</span></li>
+            <li><span>“东城文脉·青春研旅”历史文化活化社会实践</span><span class="badge mint">百千万工程推优</span></li>
+            <li><span>校级优秀大学生 &amp; 高等数学全校统考</span><span class="badge">校级二等奖</span></li>
           </ul>
         </div>
-        <div style="display:flex; flex-direction:column; gap:12px;">
-          <div class="bp-item" style="flex:1;">
-            <h4>8 维全栈工程技能矩阵（对标一线工程交付）</h4>
-            <div style="display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px;font-size:12.5px;">
-              <div><span class="chip" style="background:#0E3270;color:#FFF;border:none;margin-right:6px;">3D</span>Three.js · WebGL2 · WebGPU · GLSL/WGSL · 185 FPS 离线单页</div>
-              <div><span class="chip" style="background:#1F4E99;color:#FFF;border:none;margin-right:6px;">DCC</span>Blender 5.3 · 高模雕刻 · 拓扑/骨骼 · 4K 数字孪生漫游</div>
-              <div><span class="chip" style="background:#6A45C1;color:#FFF;border:none;margin-right:6px;">AI</span>Claude Code · Codex · Antigravity · 开源 33 项建模 Skills</div>
-              <div><span class="chip" style="background:#1C6FA5;color:#FFF;border:none;margin-right:6px;">FE/BE</span>TS/JS · Canvas 2D · OpenCard · Node.js · NestJS · WebSocket</div>
-              <div><span class="chip" style="background:#B45900;color:#FFF;border:none;margin-right:6px;">QA</span>Playwright 无头自动化回归 · gl.getError() === 0 逐帧验证</div>
-              <div><span class="chip" style="background:#3B5898;color:#FFF;border:none;margin-right:6px;">MCU</span>STM32 (SPL/HAL 双库) · 嘉立创 EDA PCB 制板 · 数模算法</div>
-            </div>
+
+        <div class="spot-card cred-panel">
+          <div class="panel-title">
+            <span>8 维全栈工程技术栈</span>
+            <small>END-TO-END PIPELINE</small>
+          </div>
+          <div class="stack-list">
+            <div class="sk-row"><span class="sk-k gold">3D</span><span>Three.js · WebGL2 · WebGPU · GLSL / WGSL · 185 FPS 离线单页</span></div>
+            <div class="sk-row"><span class="sk-k gold">DCC</span><span>Blender 5.3 · 高模雕刻 · 重拓扑 UV · 骨骼动画 · 4K 数字孪生</span></div>
+            <div class="sk-row"><span class="sk-k mint">AI</span><span>Claude Code · Codex · Antigravity · 开源 33 项建模生产 Skills</span></div>
+            <div class="sk-row"><span class="sk-k">FE</span><span>TypeScript / JS · Canvas 2D 物理粒子 · 抖音 OpenCard 兴趣卡</span></div>
+            <div class="sk-row"><span class="sk-k">BE</span><span>Node.js · NestJS · WebSocket · PeerJS 多人实时同步</span></div>
+            <div class="sk-row"><span class="sk-k">SFX</span><span>WebAudio 32kHz 多层物理音效合成 · 顿帧 / 震屏打击反馈</span></div>
+            <div class="sk-row"><span class="sk-k mint">QA</span><span>Playwright 无头自动化通关回归 · gl.getError() === 0 校验</span></div>
+            <div class="sk-row"><span class="sk-k">MCU</span><span>STM32（SPL / HAL 双库外设）· 嘉立创 EDA PCB 实体制板</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- WAKEATHON PROPOSAL -->
-    <section class="sec" id="proposal">
-      <div class="bp-panel">
-        <div class="sec-kicker" style="color:var(--gold);">04 · WAKEATHON 2027 ONSITE VISION</div>
-        <h2 class="sec-title" style="margin-top:4px;">重庆现场 48h 破题蓝图：《雾都入画 · AI 沉浸式 3D 山城文旅引擎》</h2>
-        <div class="bp-grid">
-          <div class="bp-item">
-            <h4>① 破局“静态文旅”</h4>
-            <p>终结景区展板与语音导览的走马观花，用 AI + 零下载 WebGL2 让地标、非遗与传世名画变成手机扫码 3 秒即入、可乘风漫游的 3D 活态长卷。</p>
-          </div>
-          <div class="bp-item">
-            <h4>② 重庆限定奇观</h4>
-            <p>复用《拯救梵高》Three.js 四幕入画与双人同屏交互、《西行·迷踪》3D 引擎与《非遗打铁花》实时光影，现场把洪崖洞夜色、磁器口与巴渝非遗做成可单/双人漫游互动空间，定格专属合照裂变。</p>
-          </div>
-          <div class="bp-item">
-            <h4>③ 核心 Demo 均已上线</h4>
-            <p>《拯救梵高》双版与《西行·迷踪》《非遗打铁花》均已上线跑通，本人可全栈扛起 AI + 3D + 动效 + 联机开发，期待与雾客松顶尖视觉/策划/增长队友 48 小时做出 Demo Day 破圈爆款！</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <!-- CLEAN PERSONAL FOOTER -->
     <footer>
-      <div><b style="color:#FFF;">吴杰琪 WU JIEQI</b> · TEL 18316529128 · WX W531926867 · jqwu26@163.com</div>
-      <div>抖音双号矩阵：雾渐起.(76239209155 · 1,918粉/10.3万赞) · Cd(51246286950 · 278粉/9,883赞) ｜ 期待重庆嘉陵江实验室见！</div>
+      <div class="foot-id">
+        <b>吴杰琪 · WU JIEQI</b>
+        <span>AI 全栈开发 · 实时 3D 交互 · 双抖音号内容矩阵</span>
+      </div>
+      <div class="contact-pills">
+        <button class="c-pill" type="button" data-copy="18316529128" data-copy-msg="已复制手机号 18316529128">TEL 18316529128 ⎘</button>
+        <button class="c-pill" type="button" data-copy="W531926867" data-copy-msg="已复制微信号 W531926867">WX W531926867 ⎘</button>
+        <button class="c-pill" type="button" data-copy="jqwu26@163.com" data-copy-msg="已复制邮箱 jqwu26@163.com">jqwu26@163.com ⎘</button>
+        <a class="c-pill" href="https://github.com/Candy-985" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="c-pill" href="https://www.douyin.com/user/MS4wLjABAAAAB73z13coB9Aii8ttauXvahIicHzwQjpKU9yx8YfSQ_w" target="_blank" rel="noopener">雾渐起. ↗</a>
+        <a class="c-pill" href="https://www.douyin.com/user/MS4wLjABAAAAw7GTvN9B1YSP2OiT_fJrIBrsGa1Eq_c5ktbxGQK4y_KI2Dviouc41MllhMu22als" target="_blank" rel="noopener">Cd ↗</a>
+      </div>
     </footer>
   </main>
 
-  <!-- Real playable original games integrated directly at ./games/vangogh-solo/ & ./games/vangogh-duo/ -->
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lb-box">
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-bar">
+        <span id="lbCap"></span>
+        <button class="lb-close" id="lbClose" type="button">关闭 (ESC)</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    // 1. Ambient Chongqing Ink-Gold & Starlight Background Canvas
-    const bg = document.getElementById('bgCanvas');
-    const bctx = bg.getContext('2d');
-    let bw, bh, particles = [], mouse = { x: -999, y: -999 };
-    function resizeBg() {
-      bw = bg.width = window.innerWidth;
-      bh = bg.height = window.innerHeight;
-      particles = Array.from({ length: 72 }, () => ({
-        x: Math.random() * bw,
-        y: Math.random() * bh,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        r: Math.random() * 2 + 0.8,
-        gold: Math.random() > 0.48
-      }));
-    }
-    window.addEventListener('resize', resizeBg);
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-    resizeBg();
-    function tickBg() {
-      bctx.clearRect(0, 0, bw, bh);
-      for (const p of particles) {
-        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx*dx + dy*dy;
-        if (d2 < 18000 && d2 > 1) {
-          p.vx += dx / Math.sqrt(d2) * 0.04;
-          p.vy += dy / Math.sqrt(d2) * 0.04;
-        }
-        p.vx *= 0.99; p.vy *= 0.99;
-        p.x = (p.x + p.vx + bw) % bw;
-        p.y = (p.y + p.vy + bh) % bh;
-        bctx.beginPath();
-        bctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        bctx.fillStyle = p.gold ? 'rgba(251,191,36,0.55)' : 'rgba(45,212,191,0.45)';
-        bctx.fill();
-      }
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i], b = particles[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 120) {
-            bctx.strokeStyle = `rgba(45,212,191,${(1 - d / 120) * 0.14})`;
-            bctx.lineWidth = 0.7;
-            bctx.beginPath(); bctx.moveTo(a.x, a.y); bctx.lineTo(b.x, b.y); bctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(tickBg);
-    }
-    tickBg();
+    // 1. Scroll progress hairline
+    const scrollBar = document.getElementById('scrollBar');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.width = h > 0 ? `${Math.min(100, (window.scrollY / h) * 100)}%` : '0%';
+    }, { passive: true });
 
-    // 2. Van Gogh Real 4-Painting + Duo Switcher
+    // 2. Cursor-tracking spotlight sheen on cards
+    document.querySelectorAll('.spot-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }, { passive: true });
+    });
+
+    // 3. Hero Interactive Stage Switcher
+    const heroStages = [
+      {
+        label: 'LIVE PREVIEW · WEBGL2 185 FPS',
+        title: '《西行·迷踪》V8.4.0',
+        meta: '108K 面精雕骨骼 · 8 大 3D 玄法 · 零外链直玩',
+        img: './assets/wukong_cover.jpg',
+        href: 'https://candy-985.github.io/xixing-mizong-v830/'
+      },
+      {
+        label: 'LIVE PREVIEW · THREE.JS 双版上线',
+        title: '《拯救梵高》单人 & 双人原版',
+        meta: '四幕名画入画滑翔 · 重力感应修画 · 同屏送风合影',
+        img: './assets/vg_gallery.jpg',
+        href: './games/vangogh-solo/'
+      },
+      {
+        label: 'LIVE PREVIEW · 50 关动作肉鸽',
+        title: '《星跃远征：天仪突围》v11',
+        meta: '5 大地貌 · 10 位双阶段首领 · 384 帧逐帧特效',
+        img: './assets/starhop_cover.jpg',
+        href: 'https://le3334515-tech.github.io/starhop-expedition/'
+      }
+    ];
+    const stageLabel = document.getElementById('stageLabel');
+    const stageTitle = document.getElementById('stageTitle');
+    const stageMeta = document.getElementById('stageMeta');
+    const stageImg = document.getElementById('stageImg');
+    const stageLink = document.getElementById('stageLink');
+    document.querySelectorAll('#stageTabs .stage-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = heroStages[Number(btn.dataset.stage)];
+        document.querySelectorAll('#stageTabs .stage-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        stageLabel.textContent = item.label;
+        stageTitle.textContent = item.title;
+        stageMeta.textContent = item.meta;
+        stageImg.src = item.img;
+        stageLink.href = item.href;
+      });
+    });
+
+    // 4. Flagship Gallery Thumbnail Switcher + Fullscreen Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    function openLightbox(src, cap) {
+      lbImg.src = src;
+      lbCap.textContent = cap || '';
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+    }
+    function closeLightbox() {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    document.querySelectorAll('[data-gallery]').forEach(section => {
+      const heroWrap = section.querySelector('[data-lb-trigger]');
+      const heroImg = heroWrap.querySelector('img');
+      const heroCap = heroWrap.querySelector('[data-cap]');
+      const thumbs = section.querySelectorAll('.f-thumb');
+      thumbs.forEach(t => {
+        t.addEventListener('click', () => {
+          thumbs.forEach(x => x.classList.remove('active'));
+          t.classList.add('active');
+          heroImg.src = t.dataset.src;
+          heroCap.textContent = t.dataset.label;
+        });
+      });
+      heroWrap.addEventListener('click', () => openLightbox(heroImg.src, heroCap.textContent));
+    });
+
+    document.querySelectorAll('[data-lb-img]').forEach(img => {
+      img.addEventListener('click', () => openLightbox(img.src, img.dataset.lbCap));
+    });
+
+    // 5. Van Gogh 5-Act Interactive Switcher
     const vgActs = [
       '<b>第一幕 · 《麦田与丝柏》</b>：在发光麦浪中奔跑收集速写、借白色旋风起飞；跑完后拼回画片，亲手用<b>蓝铅笔在画中画风</b>，揭开信的第一条线索。',
       '<b>第二幕 · 《罗讷河上的星夜》</b>：沿钴蓝河畔追逐发光信页、对准青色浪头跃起；拼回画作后<b>亲手折一只纸船</b>，在星影摇曳的水面启航。',
       '<b>第三幕 · 《阿尔勒的卧室》</b>：踏入微缩放大般的经典卧室，收下草图、沿纸桥踩青色弹跳垫抵达终点；修好画作后<b>亲手把草帽放到藤椅上</b>。',
-      '<b>第四幕 · 《星月夜》与隐藏终章《明天》</b>：按住上升、松开下降穿越金色星涡拾取画片，拼画后<b>翻到画背</b>揭开最后秘密；集齐 12 星更可开启隐藏终章《明天》！',
-      '<b>双人同屏版（<code>ttf8708ecd66072bbb21</code>）</b>：孩子与小邮差一台手机左右分屏共闯麦田，互按<b>「送风」</b>帮落后伙伴加速，终点定格并肩时长、送风次数与专属合影！'
+      '<b>第四幕 · 《星月夜》与隐藏终章《明天》</b>：按住上升、松开下降穿越金色星涡拾取画片，拼画后<b>翻到画背</b>揭开最后秘密；集齐 12 星解锁隐藏终章《明天》。',
+      '<b>双人同屏版（<code>ttf8708ecd66072bbb21</code>）</b>：孩子与小邮差一台手机左右分屏共闯麦田，互按<b>「送风」</b>帮落后伙伴加速，终点定格并肩时长与专属合影。'
     ];
     document.querySelectorAll('#vgTabs .vg-tab').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -783,7 +1944,45 @@
       });
     });
 
-    // Modal bindings removed (replaced by direct real playable original games ./games/vangogh-solo/ & ./games/vangogh-duo/)
+    // 6. Ecosystem Category Filter
+    const filterBtns = document.querySelectorAll('#filterBar .f-pill');
+    const ecoCards = document.querySelectorAll('#ecosystem .eco-card');
+    const topEcoGrid = document.getElementById('topEcoGrid');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        let topVisible = 0;
+        ecoCards.forEach(card => {
+          const cats = (card.dataset.cats || '').split(' ');
+          const show = filter === 'all' || cats.includes(filter);
+          card.classList.toggle('hidden', !show);
+          if (show && card.parentElement === topEcoGrid) topVisible++;
+        });
+        topEcoGrid.style.display = topVisible === 0 ? 'none' : '';
+      });
+    });
+
+    // 7. One-Click Copy Toast
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          showToast(btn.dataset.copyMsg || '已复制到剪贴板');
+        } catch {
+          showToast(btn.dataset.copy);
+        }
+      });
+    });
   </script>
 </body>
 </html>
