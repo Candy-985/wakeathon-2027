@@ -8,70 +8,80 @@
   <style>
     :root,
     [data-theme="dark"] {
-      --bg: #08090C;
-      --bg-2: #0F1015;
-      --surface: #121319;
-      --surface-2: #191B23;
-      --nav-bg: rgba(14, 15, 20, 0.78);
-      --border: rgba(255, 255, 255, 0.085);
-      --border-strong: rgba(255, 255, 255, 0.17);
-      --border-gold: rgba(245, 196, 81, 0.36);
-      --border-mint: rgba(52, 211, 153, 0.34);
-      --border-rose: rgba(251, 113, 133, 0.30);
+      --bg: #05070D;
+      --bg-2: rgba(15, 19, 32, 0.56);
+      --surface: rgba(18, 22, 36, 0.54);
+      --surface-2: rgba(28, 34, 54, 0.62);
+      --glass-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 42%, rgba(12, 16, 28, 0.62) 100%);
+      --glass-sub: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(10, 14, 24, 0.54) 100%);
+      --glass-nav: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(15, 19, 32, 0.66) 100%);
+      --glass-blur: blur(24px) saturate(180%);
+      --glass-edge: inset 0 1px 0.5px rgba(255, 255, 255, 0.28), inset 1px 0 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.34);
+      --nav-bg: rgba(16, 20, 34, 0.62);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --border-gold: rgba(245, 196, 81, 0.42);
+      --border-mint: rgba(52, 211, 153, 0.40);
+      --border-rose: rgba(251, 113, 133, 0.32);
       --ink: #FAFAFA;
-      --ink-2: #D4D4D8;
-      --muted: #8E909C;
+      --ink-2: #E4E4EA;
+      --muted: #A1A7BC;
       --gold: #F5C451;
       --gold-soft: #FDE68A;
-      --gold-bg: rgba(245, 196, 81, 0.11);
+      --gold-bg: rgba(245, 196, 81, 0.14);
       --mint: #34D399;
-      --mint-bg: rgba(52, 211, 153, 0.11);
+      --mint-bg: rgba(52, 211, 153, 0.14);
       --btn-pri-bg: #FAFAFA;
       --btn-pri-ink: #08090C;
-      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
-      --shadow-sm: 0 12px 32px rgba(0, 0, 0, 0.36);
-      --spot-glow: rgba(255, 255, 255, 0.06);
+      --shadow-lg: 0 26px 70px rgba(0, 0, 0, 0.58);
+      --shadow-sm: 0 14px 36px rgba(0, 0, 0, 0.38);
+      --spot-glow: rgba(255, 255, 255, 0.10);
       --dot-color: rgba(255, 255, 255, 0.055);
-      --vg-tint: linear-gradient(155deg, rgba(245, 196, 81, 0.065), rgba(18, 19, 25, 0.96) 52%);
-      --wu-tint: linear-gradient(155deg, rgba(245, 196, 81, 0.075), #121319 52%);
-      --cd-tint: linear-gradient(155deg, rgba(52, 211, 153, 0.07), #121319 52%);
-      --inset-edge: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --vg-tint: linear-gradient(145deg, rgba(245, 196, 81, 0.13) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(16, 19, 31, 0.64) 100%);
+      --wu-tint: linear-gradient(145deg, rgba(245, 196, 81, 0.14) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(16, 19, 31, 0.64) 100%);
+      --cd-tint: linear-gradient(145deg, rgba(52, 211, 153, 0.13) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(16, 19, 31, 0.64) 100%);
+      --inset-edge: inset 0 1px 0.5px rgba(255, 255, 255, 0.26), inset 1px 0 0 rgba(255, 255, 255, 0.11), inset 0 -1px 0 rgba(0, 0, 0, 0.30);
       --sans: "PingFang SC", "Microsoft YaHei", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, monospace;
-      --r-xl: 20px;
-      --r-lg: 16px;
+      --r-xl: 22px;
+      --r-lg: 17px;
       --r-md: 12px;
     }
 
     [data-theme="light"] {
-      --bg: #F6F7FA;
-      --bg-2: #ECEFF5;
-      --surface: #FFFFFF;
-      --surface-2: #F1F4FA;
-      --nav-bg: rgba(255, 255, 255, 0.84);
-      --border: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.18);
-      --border-gold: rgba(180, 83, 9, 0.30);
-      --border-mint: rgba(15, 118, 110, 0.30);
+      --bg: #EEF3FA;
+      --bg-2: rgba(255, 255, 255, 0.54);
+      --surface: rgba(255, 255, 255, 0.62);
+      --surface-2: rgba(255, 255, 255, 0.78);
+      --glass-bg: linear-gradient(140deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.52) 52%, rgba(235, 244, 255, 0.66) 100%);
+      --glass-sub: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(241, 246, 255, 0.56) 100%);
+      --glass-nav: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(242, 247, 255, 0.68) 100%);
+      --glass-blur: blur(26px) saturate(190%);
+      --glass-edge: inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 1px 0 0 rgba(255, 255, 255, 0.78), inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+      --nav-bg: rgba(255, 255, 255, 0.70);
+      --border: rgba(255, 255, 255, 0.76);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --border-gold: rgba(180, 83, 9, 0.34);
+      --border-mint: rgba(15, 118, 110, 0.32);
       --border-rose: rgba(190, 18, 60, 0.24);
       --ink: #0F172A;
       --ink-2: #334155;
       --muted: #475569;
       --gold: #B45309;
       --gold-soft: #92400E;
-      --gold-bg: rgba(245, 158, 11, 0.13);
+      --gold-bg: rgba(245, 158, 11, 0.15);
       --mint: #0F766E;
-      --mint-bg: rgba(20, 184, 166, 0.12);
+      --mint-bg: rgba(20, 184, 166, 0.14);
       --btn-pri-bg: #0E3270;
       --btn-pri-ink: #FFFFFF;
-      --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.09);
-      --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --spot-glow: rgba(42, 98, 199, 0.055);
-      --dot-color: rgba(15, 23, 42, 0.07);
-      --vg-tint: linear-gradient(155deg, #FFFBF2, #FFFFFF 55%);
-      --wu-tint: linear-gradient(155deg, #FFF9EB, #FFFFFF 58%);
-      --cd-tint: linear-gradient(155deg, #F0FDFA, #FFFFFF 58%);
-      --inset-edge: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --shadow-lg: 0 22px 54px rgba(15, 23, 42, 0.11);
+      --shadow-sm: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --spot-glow: rgba(42, 98, 199, 0.085);
+      --dot-color: rgba(15, 23, 42, 0.065);
+      --vg-tint: linear-gradient(145deg, rgba(255, 248, 228, 0.86) 0%, rgba(255, 255, 255, 0.64) 60%);
+      --wu-tint: linear-gradient(145deg, rgba(255, 246, 222, 0.86) 0%, rgba(255, 255, 255, 0.64) 60%);
+      --cd-tint: linear-gradient(145deg, rgba(232, 252, 248, 0.86) 0%, rgba(255, 255, 255, 0.64) 60%);
+      --inset-edge: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 1px 0 0 rgba(255, 255, 255, 0.72), inset 0 -1px 0 rgba(15, 23, 42, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -100,45 +110,95 @@
       pointer-events: none;
     }
 
-    /* Ambient Glow + Architectural Dot Matrix */
-    .ambient-top {
+    /* Living Atmospheric Aurora Mesh Backdrop (Refracts Through Liquid Glass) */
+    .liquid-backdrop {
       position: fixed;
-      top: -190px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1240px;
-      height: 540px;
-      background:
-        radial-gradient(ellipse 50% 60% at 22% 48%, rgba(245, 196, 81, 0.12), transparent 72%),
-        radial-gradient(ellipse 46% 56% at 78% 42%, rgba(52, 211, 153, 0.09), transparent 72%);
-      filter: blur(32px);
+      inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.9;
-    }
-    [data-theme="light"] .ambient-top {
-      opacity: 0.9;
+      overflow: hidden;
       background:
-        radial-gradient(ellipse 50% 60% at 22% 48%, rgba(42, 98, 199, 0.095), transparent 72%),
-        radial-gradient(ellipse 46% 56% at 78% 42%, rgba(180, 83, 9, 0.065), transparent 72%);
+        radial-gradient(1200px 680px at 14% -8%, rgba(245, 196, 81, 0.17), transparent 64%),
+        radial-gradient(1100px 720px at 88% 6%, rgba(56, 130, 246, 0.22), transparent 62%),
+        radial-gradient(960px 680px at 52% 96%, rgba(45, 212, 191, 0.16), transparent 65%),
+        radial-gradient(760px 540px at 8% 68%, rgba(99, 102, 241, 0.15), transparent 66%),
+        var(--bg);
     }
-    [data-theme="light"] .f-thumb { opacity: 1; }
-    [data-theme="light"] .f-thumb:not(.active) img { filter: brightness(0.84) saturate(0.92); }
-    [data-theme="light"] .f-thumb:not(.active):hover img { filter: brightness(1); }
-    [data-theme="light"] .stage-tab.active {
-      background: #FFFFFF;
-      border-color: rgba(180, 83, 9, 0.45);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    [data-theme="light"] .liquid-backdrop {
+      background:
+        radial-gradient(1100px 680px at 12% -6%, rgba(59, 130, 246, 0.20), transparent 62%),
+        radial-gradient(1050px 660px at 88% 10%, rgba(245, 158, 11, 0.16), transparent 62%),
+        radial-gradient(960px 640px at 54% 92%, rgba(20, 184, 166, 0.16), transparent 64%),
+        radial-gradient(780px 560px at 16% 64%, rgba(139, 92, 246, 0.12), transparent 64%),
+        #ECF2FA;
+    }
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+      opacity: 0.72;
+    }
+    .aurora-orb.o1 {
+      width: 580px; height: 580px;
+      top: -120px; left: -90px;
+      background: radial-gradient(circle, rgba(245, 196, 81, 0.28) 0%, rgba(217, 119, 6, 0.08) 52%, transparent 74%);
+      animation: orbFloat1 22s ease-in-out infinite alternate;
+    }
+    .aurora-orb.o2 {
+      width: 640px; height: 640px;
+      top: 4%; right: -140px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.30) 0%, rgba(99, 102, 241, 0.10) 52%, transparent 74%);
+      animation: orbFloat2 26s ease-in-out infinite alternate;
+    }
+    .aurora-orb.o3 {
+      width: 620px; height: 620px;
+      bottom: -160px; left: 28%;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, rgba(14, 165, 233, 0.08) 54%, transparent 75%);
+      animation: orbFloat3 28s ease-in-out infinite alternate;
+    }
+    [data-theme="light"] .aurora-orb { opacity: 0.56; filter: blur(84px); }
+    @keyframes orbFloat1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(70px, 55px, 0) scale(1.12); }
+    }
+    @keyframes orbFloat2 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-85px, 65px, 0) scale(1.1); }
+    }
+    @keyframes orbFloat3 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(65px, -60px, 0) scale(1.14); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb { animation: none; }
     }
     .dot-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-      background-size: 26px 26px;
-      mask-image: radial-gradient(ellipse 86% 62% at 50% 0%, #000 22%, transparent 94%);
-      -webkit-mask-image: radial-gradient(ellipse 86% 62% at 50% 0%, #000 22%, transparent 94%);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 96px 96px, 96px 96px, 24px 24px;
+      mask-image: radial-gradient(ellipse 92% 72% at 50% 18%, #000 32%, transparent 96%);
+      -webkit-mask-image: radial-gradient(ellipse 92% 72% at 50% 18%, #000 32%, transparent 96%);
+    }
+    [data-theme="light"] .dot-bg {
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
+    }
+    [data-theme="light"] .f-thumb { opacity: 1; }
+    [data-theme="light"] .f-thumb:not(.active) img { filter: brightness(0.84) saturate(0.92); }
+    [data-theme="light"] .f-thumb:not(.active):hover img { filter: brightness(1); }
+    [data-theme="light"] .stage-tab.active {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(180, 83, 9, 0.45);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
     }
 
     /* ================= FLOATING GLASS NAVBAR ================= */
@@ -155,11 +215,11 @@
       margin: 0 auto;
       padding: 9px 12px 9px 16px;
       border-radius: 999px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(20px) saturate(145%);
-      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      background: var(--glass-nav);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-sm), var(--inset-edge);
+      box-shadow: var(--shadow-sm), var(--glass-edge);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -280,10 +340,13 @@
       align-items: center;
       gap: 8px;
       width: fit-content;
-      padding: 5px 13px;
+      padding: 5.5px 14px;
       border-radius: 999px;
-      background: var(--surface);
+      background: var(--glass-sub);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--border-strong);
+      box-shadow: var(--inset-edge);
       font-size: 12px;
       font-weight: 700;
       color: var(--ink-2);
@@ -350,9 +413,12 @@
       gap: 8px;
     }
     .pg-item {
-      background: var(--surface);
+      background: var(--glass-sub);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--border);
-      border-radius: 11px;
+      box-shadow: var(--inset-edge);
+      border-radius: 12px;
       padding: 9px 12px;
       display: flex;
       flex-direction: column;
@@ -361,7 +427,10 @@
     }
     .pg-item.gold {
       border-color: var(--border-gold);
-      background: var(--gold-bg);
+      background: linear-gradient(140deg, rgba(245, 196, 81, 0.16), rgba(255, 255, 255, 0.03));
+    }
+    [data-theme="light"] .pg-item.gold {
+      background: linear-gradient(140deg, rgba(255, 245, 214, 0.88), rgba(255, 255, 255, 0.68));
     }
     .pg-k {
       font-family: var(--mono);
@@ -436,16 +505,27 @@
     .btn-subtle:hover { border-color: var(--gold); }
     .btn-sm { padding: 8px 14px; font-size: 12.4px; border-radius: 9px; }
 
-    /* Hero Right: Interactive Auto-Progress Live Stage */
+    /* Hero Right: Liquid Glass Live Stage */
     .hero-stage {
-      background: var(--surface);
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--border-strong);
       border-radius: var(--r-xl);
       padding: 12px;
-      box-shadow: var(--shadow-lg), var(--inset-edge);
+      box-shadow: var(--shadow-lg), var(--glass-edge);
       display: flex;
       flex-direction: column;
       gap: 10px;
+      overflow: hidden;
+    }
+    .hero-stage::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 8%; right: 8%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.52), transparent);
+      pointer-events: none;
     }
     .stage-bar {
       display: flex;
@@ -548,16 +628,18 @@
     }
     .stage-tab.active .stage-prog { width: 100%; transition: width 5.5s linear; }
 
-    /* ================= ARCHITECTURAL STAT RIBBON ================= */
+    /* ================= ARCHITECTURAL LIQUID GLASS STAT RIBBON ================= */
     .stat-ribbon {
-      margin-top: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      margin-top: 14px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-strong);
       border-radius: var(--r-lg);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       overflow: hidden;
-      box-shadow: var(--shadow-sm), var(--inset-edge);
+      box-shadow: var(--shadow-sm), var(--glass-edge);
     }
     .stat-cell {
       padding: 20px 22px;
@@ -616,14 +698,27 @@
       text-align: right;
     }
 
-    /* ================= SPOTLIGHT HOVER SURFACE ================= */
+    /* ================= LIQUID GLASS SPOTLIGHT SURFACE ================= */
     .spot-card {
       position: relative;
-      background: var(--surface);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--border);
       border-radius: var(--r-xl);
-      box-shadow: var(--shadow-sm), var(--inset-edge);
+      box-shadow: var(--shadow-sm), var(--glass-edge);
       transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .spot-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.08) 0%, transparent 32%);
+    }
+    [data-theme="light"] .spot-card::before {
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.55) 0%, transparent 36%);
     }
     .spot-card::after {
       content: "";
@@ -633,9 +728,12 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.25s ease;
-      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), var(--spot-glow), transparent 65%);
+      background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), var(--spot-glow), transparent 64%);
     }
-    .spot-card:hover { border-color: var(--border-strong); }
+    .spot-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-lg), var(--glass-edge);
+    }
     .spot-card:hover::after { opacity: 1; }
 
     /* ================= 01 FLAGSHIP ALTERNATING CINEMA SHOWCASE ================= */
@@ -944,8 +1042,11 @@
       margin-bottom: 14px;
     }
     .dy-mini {
-      background: var(--surface);
+      background: var(--glass-sub);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--border);
+      box-shadow: var(--inset-edge);
       border-radius: 13px;
       padding: 15px 16px;
       display: flex;
@@ -965,8 +1066,11 @@
 
     /* Dual-Account Synergy Ratio Bar */
     .ratio-bar-card {
-      background: var(--surface);
+      background: var(--glass-sub);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--border);
+      box-shadow: var(--inset-edge);
       border-radius: 13px;
       padding: 12px 16px;
       margin-bottom: 18px;
@@ -1147,8 +1251,11 @@
       gap: 5px;
       padding: 4px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--glass-sub);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--inset-edge);
     }
     .f-pill {
       padding: 6px 14px;
@@ -1292,9 +1399,12 @@
       margin-bottom: 18px;
     }
     .pipe-step {
-      background: var(--surface);
+      background: var(--glass-sub);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      box-shadow: var(--inset-edge);
+      border-radius: 15px;
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
@@ -1340,6 +1450,22 @@
       border-bottom: 1px solid var(--border);
     }
     .panel-title small { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 600; }
+    .panel-title-r {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cert-all-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3.5px 9.5px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .cert-all-btn:hover { background: var(--gold); color: #09090B; }
     .honor-list {
       list-style: none;
       flex: 1;
@@ -1349,16 +1475,239 @@
       gap: 8px;
     }
     .honor-list li {
+      padding: 0;
+      border-radius: 11px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+    .honor-list li:hover {
+      border-color: var(--border-strong);
+      transform: translateX(2px);
+      background: var(--surface-2);
+    }
+    .honor-list li.has-cert {
+      border-color: rgba(245, 196, 81, 0.24);
+    }
+    .honor-list li.has-cert:hover {
+      border-color: var(--border-gold);
+      box-shadow: 0 6px 18px rgba(245, 196, 81, 0.10);
+    }
+    .honor-btn {
+      width: 100%;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-size: 13px;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .honor-btn:hover { color: var(--ink); }
+    .h-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cert-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      white-space: nowrap;
+      transition: all 0.16s;
+    }
+    .honor-list li:hover .cert-pill {
+      background: #F5C451;
+      color: #09090B;
+      border-color: #F5C451;
+    }
+    .info-arrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.75;
+      transition: transform 0.16s, opacity 0.16s;
+    }
+    .honor-list li:hover .info-arrow { transform: translateX(2px); opacity: 1; color: var(--ink); }
+
+    /* Liquid Glass Honor & Certificate Detail Modal */
+    .cert-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      background: rgba(4, 6, 12, 0.72);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .cert-modal.open { display: grid; }
+    .cm-panel {
+      width: min(980px, 100%);
+      border-radius: 22px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.62), var(--glass-edge);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .cm-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 12px 13px;
-      border-radius: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cm-hleft { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .cm-title { font-size: 17px; font-weight: 900; color: var(--ink); line-height: 1.25; }
+    .cm-close {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cm-close:hover { border-color: var(--gold); }
+    .cm-body {
+      display: grid;
+      grid-template-columns: 1.3fr 0.78fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .cm-body.no-img { grid-template-columns: 1fr; }
+    .cm-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: rgba(5, 7, 13, 0.85);
+      display: grid;
+      place-items: center;
+      min-height: 330px;
+      padding: 10px;
+      cursor: zoom-in;
+    }
+    .cm-stage img {
+      max-width: 100%;
+      max-height: 52vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+    .cm-zoom-tag {
+      position: absolute;
+      bottom: 10px; right: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 9, 12, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #F4F4F5;
+      pointer-events: none;
+    }
+    .cm-meta {
       background: var(--bg-2);
       border: 1px solid var(--border);
-      font-size: 13.1px;
-      color: var(--ink-2);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .cm-desc { font-size: 13.2px; color: var(--ink-2); line-height: 1.68; }
+    .cm-kv { display: flex; flex-direction: column; gap: 7px; }
+    .cm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.2px;
+    }
+    .cm-row span:first-child { color: var(--muted); font-weight: 600; flex-shrink: 0; }
+    .cm-row span:last-child { color: var(--ink); font-weight: 700; text-align: right; font-family: var(--mono); font-size: 11.6px; }
+    .cm-nav-row {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .cm-nav-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cm-nav-btn:hover { border-color: var(--gold); }
+    .cm-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .cm-thumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 9px;
+      border-radius: 11px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s;
+    }
+    .cm-thumb:hover { border-color: var(--border-strong); }
+    .cm-thumb.active { border-color: var(--gold); background: var(--gold-bg); }
+    .cm-thumb img {
+      width: 54px; height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cm-thumb b { display: block; font-size: 12px; color: var(--ink); line-height: 1.25; }
+    .cm-thumb span { display: block; font-family: var(--mono); font-size: 10.2px; color: var(--muted); margin-top: 2px; }
+    @media (max-width: 820px) {
+      .cm-body { grid-template-columns: 1fr; }
+      .cm-thumbs { grid-template-columns: 1fr; }
+      .cm-panel { padding: 15px; }
+      .cm-stage { min-height: 220px; }
     }
     .stack-list {
       flex: 1;
@@ -1573,7 +1922,11 @@
 </head>
 <body>
   <div class="scroll-bar" id="scrollBar"></div>
-  <div class="ambient-top"></div>
+  <div class="liquid-backdrop">
+    <div class="aurora-orb o1"></div>
+    <div class="aurora-orb o2"></div>
+    <div class="aurora-orb o3"></div>
+  </div>
   <div class="dot-bg"></div>
 
   <!-- FLOATING GLASS NAV WITH SCROLL-SPY & DUAL THEME -->
@@ -2233,7 +2586,10 @@
         <div class="spot-card cred-panel">
           <div class="panel-title">
             <span>教育背景与核心荣誉</span>
-            <small>2025 – PRESENT</small>
+            <div class="panel-title-r">
+              <button class="cert-all-btn" id="openCertGallery" type="button">查看 3 份高清证书 ↗</button>
+              <small>2025 – PRESENT</small>
+            </div>
           </div>
           <div style="font-size:14px;color:var(--gold);font-weight:800;">
             东莞理工学院 · 杨振宁创新班 · 自动化专业（2025 级本科）
@@ -2241,14 +2597,49 @@
           <div style="font-size:12px;color:var(--muted);margin-top:-8px;">
             主修方向：智能控制、STM32 嵌入式、数学建模算法、AI Agent 工程与实时 3D 图形交互
           </div>
-          <ul class="honor-list">
-            <li><span>学业成绩 &amp; 综合测评双第一（专业 1/37 · 综测 1/37）</span><span class="badge gold">GPA 3.96 · 双第 1</span></li>
-            <li><span>2025–2026 学年新世纪奖学金 &amp; 校级一等奖学金</span><span class="badge gold">双奖兼得</span></li>
-            <li><span>第七届“华数杯”全国大学生数学建模竞赛</span><span class="badge gold">国家级一等奖</span></li>
-            <li><span>“高教社杯”全国大学生数学建模竞赛</span><span class="badge mint">省级优胜奖</span></li>
-            <li><span>全国大学生数学竞赛（非专业组）</span><span class="badge mint">省级三等奖</span></li>
-            <li><span>全国高等院校数学能力挑战赛（非专业组）</span><span class="badge mint">省级三等奖</span></li>
-            <li><span>校级优秀大学生 &amp; 高等数学全校统考二等奖 &amp; 百千万工程推优</span><span class="badge">多项校级荣誉</span></li>
+          <ul class="honor-list" id="honorList">
+            <li>
+              <button class="honor-btn" type="button" data-honor="rank">
+                <span>学业成绩 &amp; 综合测评双第一（专业 1/37 · 综测 1/37）</span>
+                <span class="h-badges"><span class="badge gold">GPA 3.96 · 双第 1</span><span class="info-arrow">↗</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="honor-btn" type="button" data-honor="scholarship">
+                <span>2025–2026 学年新世纪奖学金 &amp; 校级一等奖学金</span>
+                <span class="h-badges"><span class="badge gold">双奖兼得</span><span class="info-arrow">↗</span></span>
+              </button>
+            </li>
+            <li class="has-cert">
+              <button class="honor-btn" type="button" data-honor="huashubei">
+                <span>第七届“华数杯”全国大学生数学建模竞赛</span>
+                <span class="h-badges"><span class="badge gold">国家级一等奖</span><span class="cert-pill">查看证书 ↗</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="honor-btn" type="button" data-honor="gaojiaoshe">
+                <span>“高教社杯”全国大学生数学建模竞赛</span>
+                <span class="h-badges"><span class="badge mint">省级优胜奖</span><span class="info-arrow">↗</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="honor-btn" type="button" data-honor="cmc">
+                <span>全国大学生数学竞赛（非专业组）</span>
+                <span class="h-badges"><span class="badge mint">省级三等奖</span><span class="info-arrow">↗</span></span>
+              </button>
+            </li>
+            <li class="has-cert">
+              <button class="honor-btn" type="button" data-honor="challenge">
+                <span>全国高等院校数学能力挑战赛（非专业组）</span>
+                <span class="h-badges"><span class="badge mint">省级三等奖</span><span class="cert-pill">查看证书 ↗</span></span>
+              </button>
+            </li>
+            <li class="has-cert">
+              <button class="honor-btn" type="button" data-honor="gaoshu">
+                <span>《高等数学 A-1》全校 2,833 人统考二等奖 &amp; 校级优秀大学生</span>
+                <span class="h-badges"><span class="badge">校级荣誉</span><span class="cert-pill">查看证书 ↗</span></span>
+              </button>
+            </li>
           </ul>
         </div>
 
@@ -2290,6 +2681,47 @@
 
   <button class="top-btn" id="topBtn" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Honor & Certificate Detail Modal (Liquid Glass) -->
+  <div class="cert-modal" id="certModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="cm-panel">
+      <div class="cm-head">
+        <div class="cm-hleft">
+          <span class="badge gold" id="cmBadge">国家级一等奖</span>
+          <h3 class="cm-title" id="cmTitle">荣誉证书详情</h3>
+        </div>
+        <button class="cm-close" id="cmClose" type="button">关闭 (ESC)</button>
+      </div>
+      <div class="cm-body" id="cmBody">
+        <div class="cm-stage" id="cmStage">
+          <img id="cmImg" src="" alt="荣誉证书原图" />
+          <span class="cm-zoom-tag">点击证书全屏高清放大</span>
+        </div>
+        <div class="cm-meta">
+          <p class="cm-desc" id="cmDesc"></p>
+          <div class="cm-kv" id="cmKv"></div>
+          <div class="cm-nav-row">
+            <button class="cm-nav-btn" id="cmPrev" type="button">← 上一项荣誉</button>
+            <button class="cm-nav-btn" id="cmNext" type="button">下一项荣誉 →</button>
+          </div>
+        </div>
+      </div>
+      <div class="cm-thumbs" id="cmThumbs">
+        <button class="cm-thumb" type="button" data-cert-jump="huashubei">
+          <img src="./assets/cert_huashubei.jpg" alt="华数杯国一证书" />
+          <div><b>华数杯全国数模</b><span>国家级一等奖 · CM2602013</span></div>
+        </button>
+        <button class="cm-thumb" type="button" data-cert-jump="challenge">
+          <img src="./assets/cert_math_challenge.jpg" alt="全国高等院校数学能力挑战赛证书" />
+          <div><b>数学能力挑战赛</b><span>省级三等奖 · MAC202600042570</span></div>
+        </button>
+        <button class="cm-thumb" type="button" data-cert-jump="gaoshu">
+          <img src="./assets/cert_gaoshu.jpg" alt="高等数学全校统考二等奖证书" />
+          <div><b>高等数学全校统考</b><span>2,833 人中荣获二等奖</span></div>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Fullscreen Image Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -2487,7 +2919,170 @@
       });
     });
 
-    // 8. One-Click Copy Toast
+    // 8. Interactive Honor & Certificate Detail Modal
+    const HONOR_DATA = [
+      {
+        id: 'huashubei',
+        level: '国家级一等奖',
+        badgeClass: 'badge gold',
+        title: '2026 年第七届“华数杯”全国大学生数学建模竞赛',
+        img: './assets/cert_huashubei.jpg',
+        desc: '面向全国高校本科生的高水平数学建模赛事，围绕复杂工程与数据优化赛题完成数学建模、算法求解与论文撰写，斩获本科生组国家级一等奖。',
+        kv: [
+          ['获奖单位 / 成员', '东莞理工学院 · 吴杰琪 等'],
+          ['奖项等级', '本科生组 国家级一等奖'],
+          ['证书编号', 'CM2602013'],
+          ['发证单位', '中国未来研究会 · 华数杯组委会'],
+          ['颁发时间', '2026 年 8 月']
+        ]
+      },
+      {
+        id: 'challenge',
+        level: '省级三等奖',
+        badgeClass: 'badge mint',
+        title: '2026 年第七届全国高等院校数学能力挑战赛',
+        img: './assets/cert_math_challenge.jpg',
+        desc: '由中国国际科技促进会综合素质与职业发展教育专业委员会主办，在非专业组初赛（第一场）中凭借扎实的高等数学与推理功底荣获三等奖。',
+        kv: [
+          ['获奖者', '东莞理工学院 · 吴杰琪'],
+          ['参赛组别 / 奖项', '非专业组 · 三等奖'],
+          ['证书编号', 'MAC202600042570'],
+          ['主办单位', '中国国际科技促进会专委会'],
+          ['颁发时间', '2026 年 6 月']
+        ]
+      },
+      {
+        id: 'gaoshu',
+        level: '校级二等奖 / 校级荣誉',
+        badgeClass: 'badge gold',
+        title: '《高等数学 A-1》全校统考二等奖 & 校级优秀大学生',
+        img: './assets/cert_gaoshu.jpg',
+        desc: '在 2025–2026 学年第一学期《高等数学 A-1》全校期末统考中，从 2,833 名考生中脱颖而出荣获二等奖；同时获评校级优秀大学生，并在“东城文脉·青春研旅”社会实践中获百千万工程积极分子推优。',
+        kv: [
+          ['获奖者', '东莞理工学院 · 吴杰琪'],
+          ['考试规模与成绩', '2,833 名考生 · 二等奖'],
+          ['同期荣誉', '校级优秀大学生 · 百千万推优'],
+          ['发证学院', '计算机科学与技术学院'],
+          ['颁发时间', '2026 年 6 月']
+        ]
+      },
+      {
+        id: 'rank',
+        level: 'GPA 3.96 · 双第 1/37',
+        badgeClass: 'badge gold',
+        title: '杨振宁创新班 · 学业与综合测评双第一',
+        img: '',
+        desc: '就读于东莞理工学院拔尖人才培养平台“杨振宁创新班”自动化专业（2025 级），在自动控制原理、高等数学、嵌入式系统与工程实践中均保持拔尖表现，学业绩点 3.96，专业排名与综合测评双第一。',
+        kv: [
+          ['院校与班级', '东莞理工学院 · 杨振宁创新班'],
+          ['专业年级', '自动化 · 2025 级本科'],
+          ['平均学分绩点', 'GPA 3.96'],
+          ['学业 / 综测排名', '专业 1/37 · 综测 1/37'],
+          ['核心方向', '智能控制 · STM32 · AI Agent · 3D']
+        ]
+      },
+      {
+        id: 'scholarship',
+        level: '双奖兼得',
+        badgeClass: 'badge gold',
+        title: '2025–2026 学年新世纪奖学金 & 校级一等奖学金',
+        img: '',
+        desc: '凭借学业综测双第一、国家级数学建模一等奖及多项跨学科创新落地成果，同年度斩获社会类最高荣誉之一“新世纪奖学金”与“校级一等奖学金”双奖兼得。',
+        kv: [
+          ['社会奖学金', '2025–2026 新世纪奖学金'],
+          ['校级奖学金', '2025–2026 校级一等奖学金'],
+          ['评定依据', 'GPA 3.96 双第一 · 国一竞赛背书'],
+          ['备注', '下方可直接切看已上传的 3 份高清证书']
+        ]
+      },
+      {
+        id: 'gaojiaoshe',
+        level: '省级优胜奖',
+        badgeClass: 'badge mint',
+        title: '“高教社杯”全国大学生数学建模竞赛',
+        img: '',
+        desc: '参与国内最具影响力的大学生数学建模竞赛“高教社杯”，在 72 小时高强度限时建模与代码求解中承担核心建模与编程验证，荣获省级优胜奖。',
+        kv: [
+          ['赛事级别', '全国大学生数学建模竞赛'],
+          ['奖项等级', '省级优胜奖'],
+          ['核心职责', '数学建模 · 算法编程 · 论文可视化']
+        ]
+      },
+      {
+        id: 'cmc',
+        level: '省级三等奖',
+        badgeClass: 'badge mint',
+        title: '全国大学生数学竞赛（非专业组）',
+        img: '',
+        desc: '参加中国数学会主办的全国大学生数学竞赛（CMC 广东赛区非专业组），在微积分与高等数学高难度选拔中脱颖而出荣获省级三等奖。',
+        kv: [
+          ['赛事级别', '中国数学会 · 全国大学生数学竞赛'],
+          ['参赛组别', '非专业组（广东赛区）'],
+          ['奖项等级', '省级三等奖']
+        ]
+      }
+    ];
+    const honorIndexMap = Object.fromEntries(HONOR_DATA.map((h, i) => [h.id, i]));
+    const certModal = document.getElementById('certModal');
+    const cmBadge = document.getElementById('cmBadge');
+    const cmTitle = document.getElementById('cmTitle');
+    const cmBody = document.getElementById('cmBody');
+    const cmStage = document.getElementById('cmStage');
+    const cmImg = document.getElementById('cmImg');
+    const cmDesc = document.getElementById('cmDesc');
+    const cmKv = document.getElementById('cmKv');
+    const cmThumbs = Array.from(document.querySelectorAll('#cmThumbs .cm-thumb'));
+    let curHonorIdx = 0;
+
+    function openHonorModal(idOrIdx) {
+      const idx = typeof idOrIdx === 'number'
+        ? ((idOrIdx % HONOR_DATA.length) + HONOR_DATA.length) % HONOR_DATA.length
+        : (honorIndexMap[idOrIdx] ?? 0);
+      curHonorIdx = idx;
+      const item = HONOR_DATA[idx];
+      cmBadge.className = item.badgeClass;
+      cmBadge.textContent = item.level;
+      cmTitle.textContent = item.title;
+      cmDesc.textContent = item.desc;
+      cmKv.innerHTML = item.kv.map(([k, v]) => `<div class="cm-row"><span>${k}</span><span>${v}</span></div>`).join('');
+      if (item.img) {
+        cmBody.classList.remove('no-img');
+        cmStage.style.display = '';
+        cmImg.src = item.img;
+        cmImg.alt = item.title;
+      } else {
+        cmBody.classList.add('no-img');
+        cmStage.style.display = 'none';
+      }
+      cmThumbs.forEach(t => t.classList.toggle('active', t.dataset.certJump === item.id));
+      certModal.classList.add('open');
+      certModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeHonorModal() {
+      certModal.classList.remove('open');
+      certModal.setAttribute('aria-hidden', 'true');
+    }
+    document.querySelectorAll('#honorList .honor-btn').forEach(btn => {
+      btn.addEventListener('click', () => openHonorModal(btn.dataset.honor));
+    });
+    document.getElementById('openCertGallery').addEventListener('click', () => openHonorModal('huashubei'));
+    cmThumbs.forEach(t => t.addEventListener('click', () => openHonorModal(t.dataset.certJump)));
+    document.getElementById('cmPrev').addEventListener('click', () => openHonorModal(curHonorIdx - 1));
+    document.getElementById('cmNext').addEventListener('click', () => openHonorModal(curHonorIdx + 1));
+    document.getElementById('cmClose').addEventListener('click', closeHonorModal);
+    certModal.addEventListener('click', e => { if (e.target === certModal) closeHonorModal(); });
+    cmStage.addEventListener('click', () => {
+      const item = HONOR_DATA[curHonorIdx];
+      if (item && item.img) openLightbox(item.img, `${item.title} · ${item.level}`);
+    });
+    window.addEventListener('keydown', e => {
+      if (!certModal.classList.contains('open')) return;
+      if (e.key === 'Escape') closeHonorModal();
+      else if (e.key === 'ArrowLeft') openHonorModal(curHonorIdx - 1);
+      else if (e.key === 'ArrowRight') openHonorModal(curHonorIdx + 1);
+    });
+
+    // 9. One-Click Copy Toast
     const toast = document.getElementById('toast');
     let toastTimer = null;
     function showToast(msg) {
