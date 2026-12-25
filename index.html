@@ -597,12 +597,12 @@
     }
     .stage-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
     }
     .stage-tab {
       position: relative;
-      padding: 7px 7px 9px;
+      padding: 7px 6px 9px;
       border-radius: 10px;
       background: var(--bg-2);
       border: 1px solid var(--border);
@@ -616,8 +616,8 @@
       background: var(--surface-2);
       border-color: var(--border-gold);
     }
-    .stage-tab b { display: block; font-size: 11.6px; color: var(--ink); line-height: 1.25; white-space: nowrap; }
-    .stage-tab span { display: block; font-family: var(--mono); font-size: 9.6px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stage-tab b { display: block; font-size: 11.4px; color: var(--ink); line-height: 1.25; white-space: nowrap; }
+    .stage-tab span { display: block; font-family: var(--mono); font-size: 9.2px; letter-spacing: -0.025em; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .stage-tab.active span { color: var(--gold); }
     .stage-prog {
       position: absolute;
@@ -960,14 +960,15 @@
     }
     .biome-strip {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
       margin-bottom: 8px;
     }
     .biome-chip {
-      font-size: 11px;
+      width: 100%;
+      font-size: 10.8px;
       font-weight: 700;
-      padding: 5px 4px;
+      padding: 5px 2px;
       border-radius: 7px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -976,6 +977,8 @@
       text-align: center;
       transition: all 0.16s;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .biome-chip:hover { color: var(--ink); border-color: var(--border-strong); }
     .biome-chip.active {
@@ -1413,6 +1416,7 @@
       font-size: 12px;
       color: var(--muted);
     }
+    .eco-foot a, .eco-foot span { white-space: nowrap; }
     .eco-foot a { color: var(--ink); font-weight: 700; transition: color 0.16s; }
     .eco-foot a:hover { color: var(--gold); }
 
@@ -1952,10 +1956,10 @@
       .vg-tabs, .biome-strip { grid-template-columns: repeat(3, 1fr); }
       .iron-row { flex-direction: column; }
       .mini-qr { width: 100%; flex-direction: row; justify-content: flex-start; text-align: left; }
-      .stage-overlay { padding: 28px 11px 10px; gap: 8px; }
+      .stage-overlay { padding: 28px 11px 10px; gap: 12px; }
       .stage-ov-title { font-size: 13.5px; }
-      .stage-ov-meta { font-size: 9.4px; letter-spacing: -0.02em; white-space: normal; line-height: 1.35; }
-      .stage-play { padding: 5px 10px; font-size: 11px; }
+      .stage-ov-meta { font-size: 9.4px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
+      .stage-play { padding: 5px 10px; font-size: 10.8px; }
       .stage-tabs { grid-template-columns: repeat(2, 1fr); gap: 6px; }
       .stage-tab { padding: 7px 8px 9px; }
       .stage-tab b { font-size: 11.4px; }
@@ -2008,7 +2012,7 @@
         </div>
         <div class="hero-identity">
           <h1><span>吴杰琪</span><span class="hero-en">WU JIEQI</span></h1>
-          <div class="hero-role"><span class="accent">AI 全栈创作者 · 实时 3D 交互工程师 · 双号 11.3 万赞作者</span></div>
+          <div class="hero-role"><span class="accent">AI 全栈创作者 · 实时 3D 交互工程师 ·</span> <span class="accent" style="white-space:nowrap;">双号 11.3 万赞作者</span></div>
         </div>
         <p class="hero-bio">
           专注 <b>AI × 实时 3D 交互与全栈工程</b>，独立贯通「<b>Blender 建模 → Three.js / WebGL2 / WebGPU 渲染 → 多 Agent 自动化 QA</b>」全链路，已落地 <b>15+ 款</b>零依赖即玩与上线作品、开源 <b>33 项</b>建模 Skills，并实战运营<b style="white-space:nowrap;">「雾渐起. / Cd」</b>双抖音矩阵。
@@ -2053,7 +2057,7 @@
           <div class="stage-overlay">
             <div>
               <div class="stage-ov-title" id="stageTitle">《西行·迷踪》V8.4.0</div>
-              <div class="stage-ov-meta" id="stageMeta">108K 面精雕骨骼 · 8 大 3D 玄法 · 零外链直玩</div>
+              <div class="stage-ov-meta" id="stageMeta">108K 精雕骨骼 · 8 大玄法 · 零外链直玩</div>
             </div>
             <span class="stage-play">立即开玩 ↗</span>
           </div>
@@ -2557,10 +2561,10 @@
             <span class="img-pill">抖音 V1.0.2 已上线</span>
           </a>
           <span class="eco-tag">OPENCARD + TARO 4 / REACT + NESTJS</span>
-          <h3>《万物拆解博物馆》｜抖音已过审上线 AI 兴趣卡</h3>
-          <p>已上线抖音推荐流/侧边栏/搜索：实现 4 件馆藏 × 19 枚透明分件 0–100% 物理爆炸视图、L1–L5 X-Ray 透视、科普/荒诞双视角与 AI 五层拆解实验室，通过 <code>pnpm verify</code>。</p>
+          <h3>《万物拆解博物馆》｜抖音 AI 兴趣卡</h3>
+          <p>已上线抖音推荐流/侧边栏：4 件馆藏 × 19 枚透明分件爆炸视图、L1–L5 X-Ray 透视与 AI 五层拆解，全通过 <code>pnpm verify</code>。</p>
           <div class="eco-foot">
-            <a href="https://github.com/Potato-WU/Tiktok_hacker2" target="_blank" rel="noopener">▶ 开源仓库 Tiktok_hacker2 ↗</a>
+            <a href="https://github.com/Potato-WU/Tiktok_hacker2" target="_blank" rel="noopener" title="Potato-WU/Tiktok_hacker2">▶ 开源仓库 ↗</a>
             <a href="https://github.com/Potato-WU/Tiktok_hacker" target="_blank" rel="noopener" style="color:var(--gold);">姐妹篇《表情包工厂》↗</a>
           </div>
         </article>
@@ -2586,7 +2590,7 @@
           </a>
           <span class="eco-tag">HTML5 CANVAS · ES2022</span>
           <h3>《智驾突围 · CyberDrive》</h3>
-          <p>赛博智驾割草 Roguelite：原创 3 款战车、激光轨炮、氮气冲刺无敌帧与 EMP 超频过载，285/285 Node 单测全绿。</p>
+          <p>赛博智驾割草 Roguelite：原创 3 款战车、激光轨炮、氮气冲刺无敌帧与 EMP 超频过载，285/285 Node 单测全绿稳定验证。</p>
           <div class="eco-foot">
             <a href="https://potato-wu.github.io/Game_kaifa/" target="_blank" rel="noopener">▶ 在线试玩 ↗</a>
             <a href="https://github.com/Potato-WU/Game_kaifa" target="_blank" rel="noopener">源码 ↗</a>
@@ -2890,7 +2894,7 @@
       {
         label: 'LIVE PREVIEW · WEBGL2 185 FPS',
         title: '《西行·迷踪》V8.4.0',
-        meta: '108K 面精雕骨骼 · 8 大 3D 玄法 · 零外链直玩',
+        meta: '108K 精雕骨骼 · 8 大玄法 · 零外链直玩',
         img: './assets/wukong_cover.jpg',
         href: 'https://candy-985.github.io/xixing-mizong-v830/'
       },
