@@ -597,12 +597,12 @@
     }
     .stage-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
     .stage-tab {
       position: relative;
-      padding: 8px 9px 10px;
+      padding: 7px 7px 9px;
       border-radius: 10px;
       background: var(--bg-2);
       border: 1px solid var(--border);
@@ -616,8 +616,8 @@
       background: var(--surface-2);
       border-color: var(--border-gold);
     }
-    .stage-tab b { display: block; font-size: 12.2px; color: var(--ink); line-height: 1.25; }
-    .stage-tab span { display: block; font-family: var(--mono); font-size: 10.2px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stage-tab b { display: block; font-size: 11.6px; color: var(--ink); line-height: 1.25; white-space: nowrap; }
+    .stage-tab span { display: block; font-family: var(--mono); font-size: 9.6px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .stage-tab.active span { color: var(--gold); }
     .stage-prog {
       position: absolute;
@@ -951,21 +951,46 @@
       border-radius: 4px;
     }
 
-    /* 5-Biome Pill Strip for Starhop */
+    /* Interactive 5-Biome Switcher for Starhop */
+    .biome-box {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+    }
     .biome-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
     }
     .biome-chip {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--bg-2);
+      padding: 5px 4px;
+      border-radius: 7px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--ink-2);
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s;
+      white-space: nowrap;
     }
+    .biome-chip:hover { color: var(--ink); border-color: var(--border-strong); }
+    .biome-chip.active {
+      background: var(--mint-bg);
+      border-color: var(--border-mint);
+      color: var(--mint);
+      font-weight: 800;
+    }
+    .biome-detail {
+      font-size: 12.2px;
+      color: var(--ink-2);
+      line-height: 1.54;
+      min-height: 36px;
+    }
+    .biome-detail b { color: var(--mint); }
 
     /* Van Gogh Interactive 5-Act Switcher */
     .vg-switcher {
@@ -1924,17 +1949,17 @@
       .stat-cell:nth-child(3), .stat-cell:nth-child(4) { border-bottom: none; }
       .f-specs, .dy-kpi-strip, .acct-stats { grid-template-columns: repeat(2, 1fr); }
       .f-specs .f-spec:last-child, .dy-kpi-strip .dy-mini:last-child { grid-column: 1 / -1; }
-      .vg-tabs { grid-template-columns: repeat(3, 1fr); }
+      .vg-tabs, .biome-strip { grid-template-columns: repeat(3, 1fr); }
       .iron-row { flex-direction: column; }
       .mini-qr { width: 100%; flex-direction: row; justify-content: flex-start; text-align: left; }
       .stage-overlay { padding: 28px 11px 10px; gap: 8px; }
       .stage-ov-title { font-size: 13.5px; }
       .stage-ov-meta { font-size: 9.4px; letter-spacing: -0.02em; white-space: normal; line-height: 1.35; }
       .stage-play { padding: 5px 10px; font-size: 11px; }
-      .stage-tabs { grid-template-columns: repeat(3, 1fr); gap: 5px; }
-      .stage-tab { padding: 7px 6px 9px; }
-      .stage-tab b { font-size: 11px; }
-      .stage-tab span { font-size: 9px; letter-spacing: -0.02em; }
+      .stage-tabs { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .stage-tab { padding: 7px 8px 9px; }
+      .stage-tab b { font-size: 11.4px; }
+      .stage-tab span { font-size: 9.4px; letter-spacing: -0.01em; }
       .flag { padding: 16px; }
     }
     @media (max-width: 430px) {
@@ -1986,17 +2011,17 @@
           <div class="hero-role"><span class="accent">AI 全栈创作者 · 实时 3D 交互工程师 · 双号 11.3 万赞作者</span></div>
         </div>
         <p class="hero-bio">
-          专注 <b>AI × 实时 3D 交互与全栈工程</b>，独立贯通「<b>Blender 建模 → Three.js / WebGL2 / WebGPU 渲染 → 多 Agent 自动化 QA</b>」全链路，已落地 <b>10+ 款</b>零依赖即玩作品、开源 <b>33 项</b>建模 Skills，并实战运营<b style="white-space:nowrap;">「雾渐起. / Cd」</b>双抖音矩阵。
+          专注 <b>AI × 实时 3D 交互与全栈工程</b>，独立贯通「<b>Blender 建模 → Three.js / WebGL2 / WebGPU 渲染 → 多 Agent 自动化 QA</b>」全链路，已落地 <b>15+ 款</b>零依赖即玩与上线作品、开源 <b>33 项</b>建模 Skills，并实战运营<b style="white-space:nowrap;">「雾渐起. / Cd」</b>双抖音矩阵。
         </p>
         <div class="profile-grid">
           <div class="pg-item gold">
             <span class="pg-k">ACADEMIC RANK</span>
             <span class="pg-v">GPA 3.96 · 专业 1/37 · 综测 1/37</span>
           </div>
-          <div class="pg-item gold">
-            <span class="pg-k">TOP HONORS</span>
+          <button class="pg-item gold" type="button" id="heroHonorShortcut" style="text-align:left;cursor:pointer;">
+            <span class="pg-k">TOP HONORS（点击看证书 ↗）</span>
             <span class="pg-v">新世纪 &amp; 一等奖学金双兼得 · 华数杯国一</span>
-          </div>
+          </button>
           <div class="pg-item">
             <span class="pg-k">FOCUS &amp; MAJOR</span>
             <span class="pg-v">智能控制 · STM32 嵌入式系统<br/>数学建模 · AI Agent · 实时 3D 图形</span>
@@ -2049,6 +2074,11 @@
             <span>50 关 · 10 Boss</span>
             <i class="stage-prog"></i>
           </button>
+          <button class="stage-tab" data-stage="3" type="button">
+            <b>智驾突围</b>
+            <span>285 单测全绿</span>
+            <i class="stage-prog"></i>
+          </button>
         </div>
       </div>
     </section>
@@ -2071,9 +2101,9 @@
         <div class="stat-sub">2,196 粉丝 · 640 万+ 播放 · 73 支公开作品</div>
       </div>
       <div class="stat-cell">
-        <div class="stat-num">10+ / 33</div>
+        <div class="stat-num">15+ / 33</div>
         <div class="stat-label">落地作品与开源 Skills</div>
-        <div class="stat-sub">10+ 互动作品 · 开源 33 项建模 Skills</div>
+        <div class="stat-sub">15+ 互动作品 · 开源 33 项建模 Skills</div>
       </div>
     </div>
 
@@ -2260,12 +2290,17 @@
               <div class="f-spec"><div class="sv mint">0.16s 格挡</div><div class="sk">三武器连携取消</div></div>
             </div>
 
-            <div class="biome-strip">
-              <span class="biome-chip">01 沉钟修院</span>
-              <span class="biome-chip">02 赤炉铸城</span>
-              <span class="biome-chip">03 霜晶王庭</span>
-              <span class="biome-chip">04 瘟绿根窟</span>
-              <span class="biome-chip">05 星蚀圣域</span>
+            <div class="biome-box">
+              <div class="biome-strip" id="biomeTabs">
+                <button class="biome-chip active" data-biome="0" type="button">01 沉钟修院</button>
+                <button class="biome-chip" data-biome="1" type="button">02 赤炉铸城</button>
+                <button class="biome-chip" data-biome="2" type="button">03 霜晶王庭</button>
+                <button class="biome-chip" data-biome="3" type="button">04 瘟绿根窟</button>
+                <button class="biome-chip" data-biome="4" type="button">05 星蚀圣域</button>
+              </div>
+              <div class="biome-detail" id="biomeDetail">
+                <b>第 1–10 关 · 沉钟修院</b>：古铜巨钟回荡废墟，节奏化近战与精准格挡入门试炼，直面首座双阶段守钟王庭首领。
+              </div>
             </div>
 
             <ul class="f-points">
@@ -2452,7 +2487,7 @@
           <button class="f-pill" data-filter="game" type="button">H5 互动游戏</button>
           <button class="f-pill" data-filter="ai" type="button">AI 全栈应用</button>
         </div>
-        <span class="filter-count" id="filterCount">显示 9 / 9 项落地作品</span>
+        <span class="filter-count" id="filterCount">显示 12 / 12 项落地作品</span>
       </div>
 
       <div class="grid-2" style="margin-bottom:16px;" id="topEcoGrid" data-eco-group>
@@ -2515,6 +2550,50 @@
         </article>
       </div>
 
+      <div class="grid-3" style="margin-bottom:16px;" data-eco-group>
+        <article class="spot-card eco-card" data-cats="ai 3d">
+          <a class="eco-img" href="https://github.com/Potato-WU/Tiktok_hacker2" target="_blank" rel="noopener">
+            <img src="./assets/disassemble.jpg" alt="万物拆解博物馆抖音 AI 兴趣卡" />
+            <span class="img-pill">抖音 V1.0.2 已上线</span>
+          </a>
+          <span class="eco-tag">OPENCARD + TARO 4 / REACT + NESTJS</span>
+          <h3>《万物拆解博物馆》｜抖音已过审上线 AI 兴趣卡</h3>
+          <p>已上线抖音推荐流/侧边栏/搜索：实现 4 件馆藏 × 19 枚透明分件 0–100% 物理爆炸视图、L1–L5 X-Ray 透视、科普/荒诞双视角与 AI 五层拆解实验室，通过 <code>pnpm verify</code>。</p>
+          <div class="eco-foot">
+            <a href="https://github.com/Potato-WU/Tiktok_hacker2" target="_blank" rel="noopener">▶ 开源仓库 Tiktok_hacker2 ↗</a>
+            <a href="https://github.com/Potato-WU/Tiktok_hacker" target="_blank" rel="noopener" style="color:var(--gold);">姐妹篇《表情包工厂》↗</a>
+          </div>
+        </article>
+
+        <article class="spot-card eco-card" data-cats="game">
+          <a class="eco-img" href="https://github.com/Potato-WU/UGC_GAME" target="_blank" rel="noopener">
+            <img src="./assets/slg_cover.jpg" alt="乱世问鼎古风 SLG" />
+            <span class="img-pill">T-REX 杯三等奖</span>
+          </a>
+          <span class="eco-tag">零依赖 NODE.JS 权威状态机</span>
+          <h3>《乱世问鼎》古风 SLG</h3>
+          <p>2 人团队协作打造后端权威状态机与规则引擎：4 契约 / 69 幂等命令 / 30 方 AI 自治，19/19 规则与 69/69 命令全绿验证。</p>
+          <div class="eco-foot">
+            <a href="https://github.com/Potato-WU/UGC_GAME" target="_blank" rel="noopener">▶ 开源仓库 UGC_GAME ↗</a>
+            <span>状态机引擎</span>
+          </div>
+        </article>
+
+        <article class="spot-card eco-card" data-cats="game">
+          <a class="eco-img" href="https://potato-wu.github.io/Game_kaifa/" target="_blank" rel="noopener">
+            <img src="./assets/cyberdrive.jpg" alt="智驾突围 CyberDrive" />
+            <span class="img-pill">285 单测全绿</span>
+          </a>
+          <span class="eco-tag">HTML5 CANVAS · ES2022</span>
+          <h3>《智驾突围 · CyberDrive》</h3>
+          <p>赛博智驾割草 Roguelite：原创 3 款战车、激光轨炮、氮气冲刺无敌帧与 EMP 超频过载，285/285 Node 单测全绿。</p>
+          <div class="eco-foot">
+            <a href="https://potato-wu.github.io/Game_kaifa/" target="_blank" rel="noopener">▶ 在线试玩 ↗</a>
+            <a href="https://github.com/Potato-WU/Game_kaifa" target="_blank" rel="noopener">源码 ↗</a>
+          </div>
+        </article>
+      </div>
+
       <div class="grid-3" data-eco-group>
         <article class="spot-card eco-card" data-cats="game">
           <a class="eco-img" href="https://candy-985.github.io/polarity-serpent/" target="_blank" rel="noopener">
@@ -2553,7 +2632,7 @@
       <div class="grid-2" style="margin-top:16px;" id="aiEcoGrid" data-eco-group>
         <article class="spot-card eco-card" data-cats="ai">
           <a class="eco-img" href="https://xuyu-voice-ss4l4jfsras.qoder.zone/" target="_blank" rel="noopener">
-            <img src="./assets/xuyu_home.jpg" alt="续语传心无障碍 AI 沟通 Web 应用" style="object-position:center top;" />
+            <img src="./assets/xuyu_home.jpg" alt="续语传心无障碍 AI 沟通 Web 应用" />
             <span class="img-pill">AI ACCESSIBILITY</span>
           </a>
           <span class="eco-tag">QODER · HACK4GOOD 无障碍 AI 沟通</span>
@@ -2563,14 +2642,14 @@
         </article>
 
         <article class="spot-card eco-card" data-cats="ai">
-          <div class="eco-img">
-            <img src="./assets/card_meme.jpg" alt="表情包工厂抖音创意兴趣卡" style="object-position:center top;" />
+          <a class="eco-img" href="https://github.com/Potato-WU/Tiktok_hacker" target="_blank" rel="noopener">
+            <img src="./assets/card_meme.jpg" alt="表情包工厂抖音创意兴趣卡" />
             <span class="img-pill">DOUYIN OPENCARD</span>
-          </div>
+          </a>
           <span class="eco-tag">80 款原创模板 · PICTUREDETECTV2 合规闭环</span>
           <h3>《表情包工厂》｜抖音安全合规创意兴趣卡</h3>
           <p>落地抖音信息流兴趣卡生态，覆盖 6 大情绪入口、80 款原创表情模板与 44 句高频热梗，内置图像安全检测合规链路与轻量化极速生成导出体验。</p>
-          <div class="eco-foot"><span style="color:var(--gold);">抖音兴趣卡已落地</span><span>OpenCard</span></div>
+          <div class="eco-foot"><a href="https://github.com/Potato-WU/Tiktok_hacker" target="_blank" rel="noopener">▶ 开源仓库 Tiktok_hacker ↗</a><span>OpenCard</span></div>
         </article>
       </div>
     </section>
@@ -2828,6 +2907,13 @@
         meta: '5 大地貌 · 10 位双阶段首领 · 384 帧逐帧特效',
         img: './assets/starhop_cover.jpg',
         href: 'https://le3334515-tech.github.io/starhop-expedition/'
+      },
+      {
+        label: 'LIVE PREVIEW · 285 NODE 单测全绿',
+        title: '《智驾突围 · CyberDrive》',
+        meta: '原创 3 款战车 · 激光轨炮 · EMP 超频过载',
+        img: './assets/cyberdrive.jpg',
+        href: 'https://potato-wu.github.io/Game_kaifa/'
       }
     ];
     const stageLabel = document.getElementById('stageLabel');
@@ -2913,6 +2999,22 @@
         const act = vgActs[Number(btn.dataset.act)];
         document.getElementById('vgDetail').innerHTML = act.html;
         if (vgThumbs[act.thumb]) vgThumbs[act.thumb].click();
+      });
+    });
+
+    // 6B. Starhop 5-Biome Interactive Switcher
+    const biomeTexts = [
+      '<b>第 1–10 关 · 沉钟修院</b>：古铜巨钟回荡废墟，节奏化近战与精准格挡入门试炼，直面首座双阶段守钟王庭首领。',
+      '<b>第 11–20 关 · 赤炉铸城</b>：熔岩铁水与锻炉机关交织，考验星陨短刃破架势与高频位移走位，迎战炎铸双首领。',
+      '<b>第 21–30 关 · 霜晶王庭</b>：凛冽冰棱弹幕与冻结地形，善用余烬法杖灼印引爆与 0.16s 弹反反打，突破寒渊守卫。',
+      '<b>第 31–40 关 · 瘟绿根窟</b>：毒雾孢子与密集召唤怪群，星环飞轮去回程穿透清场 + 铭刻构筑成型，硬撼深窟双王。',
+      '<b>第 41–50 关 · 星蚀圣域</b>：天仪崩裂终局战场，全武器连携与无敌冲刺极限博弈，决战第 50 关终蚀王庭君王！'
+    ];
+    document.querySelectorAll('#biomeTabs .biome-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#biomeTabs .biome-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('biomeDetail').innerHTML = biomeTexts[Number(btn.dataset.biome)];
       });
     });
 
@@ -3088,6 +3190,8 @@
       btn.addEventListener('click', () => openHonorModal(btn.dataset.honor));
     });
     document.getElementById('openCertGallery').addEventListener('click', () => openHonorModal('huashubei'));
+    const heroHonorBtn = document.getElementById('heroHonorShortcut');
+    if (heroHonorBtn) heroHonorBtn.addEventListener('click', () => openHonorModal('huashubei'));
     cmThumbs.forEach(t => t.addEventListener('click', () => openHonorModal(t.dataset.certJump)));
     document.getElementById('cmPrev').addEventListener('click', () => openHonorModal(curHonorIdx - 1));
     document.getElementById('cmNext').addEventListener('click', () => openHonorModal(curHonorIdx + 1));
